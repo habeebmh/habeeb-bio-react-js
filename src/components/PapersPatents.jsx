@@ -1,9 +1,9 @@
-import { Typography, Link } from '@mui/material';
 import styles from './PapersPatents.module.css';
 
 
 export const papers = [
   {
+    heading: 'Web content relationships',
     title:
       'Techniques to determine relationships of items in web-based content - US Patent 10,922,374',
     url: 'https://patents.google.com/patent/US10922374B1/en',
@@ -14,6 +14,7 @@ export const papers = [
     year: '2021',
   },
   {
+    heading: 'Vehicle recommendations',
     title:
       'Offering automobile recommendations from generic features learned from natural language inputs - US Patent 10,867,338',
     url: 'https://patents.google.com/patent/US10867338B2/en',
@@ -24,6 +25,7 @@ export const papers = [
     year: '2020',
   },
   {
+    heading: 'Behavioral analytics',
     title: 'Behavioral data analytics platform - US Patent App. 16/387,181',
     url: 'https://patents.google.com/patent/US20200334694A1/en',
     description:
@@ -34,6 +36,7 @@ export const papers = [
   },
 
   {
+    heading: 'Session continuity',
     title:
       'System and method for maintaining user session continuity across multiple devices and/or multiple platforms - US Patent 10,673,958',
     url: 'https://patents.google.com/patent/US10673958B1/en',
@@ -44,6 +47,7 @@ export const papers = [
     year: '2020',
   },
   {
+    heading: 'H-1B visa applications',
     title: 'An exploration of H-1B visa applications in the United States',
     url: 'https://arxiv.org/abs/1806.03368',
     description:
@@ -60,13 +64,14 @@ const PapersPatents = () => (
       <article className={styles.paper} key={paper.url}>
         <span className={styles.year}>{paper.year}</span>
         <div>
-          <Typography component="h3" variant="h6" className={styles.title}>
-            <Link href={paper.url} target="_blank" rel="noopener noreferrer">{paper.title} <span aria-hidden="true">↗</span></Link>
-          </Typography>
+          <h3 className={styles.heading}>{paper.heading}</h3>
+          <p className={styles.title}>
+            <a href={paper.url} target="_blank" rel="noopener noreferrer">{paper.title} <span aria-hidden="true">↗</span></a>
+          </p>
           <p className={styles.authors}>{paper.authors}</p>
           <details className={styles.abstract}>
             <summary>Read abstract</summary>
-            <Typography variant="body2">{paper.description}</Typography>
+            <p>{paper.description}</p>
           </details>
         </div>
       </article>

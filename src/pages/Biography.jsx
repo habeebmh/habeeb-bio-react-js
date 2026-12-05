@@ -1,3 +1,4 @@
+import ScrollReveal from '../components/ScrollReveal';
 import CareerTimeline from '../components/CareerTimeline';
 import About from '../components/About';
 import Navigation from '../components/Navigation';
@@ -12,23 +13,26 @@ const Biography = () => (
     <main id="main">
       <About />
       <section className={styles.section} id="experience" aria-labelledby="experience-heading">
-        <div className={styles.sectionHeader}>
-          <div><p className="eyebrow">01 / THE JOURNEY</p><h2 id="experience-heading">A career built on curiosity.</h2></div>
-          <p>From research to real-world products.<br />The teams, ideas, and work along the way.</p>
+        <div className="wrap">
+          <div className={styles.sectionHeader}>
+            <h2 id="experience-heading"><ScrollReveal>Experience</ScrollReveal></h2>
+          </div>
+          <CareerTimeline />
         </div>
-        <CareerTimeline />
       </section>
-      <section className={styles.section} id="research" aria-labelledby="research-heading">
-        <div className={styles.sectionHeader}>
-          <div><p className="eyebrow">02 / IDEAS & INVENTIONS</p><h2 id="research-heading">Papers & patents.</h2></div>
-          <p>Exploring how data and technology<br />can solve practical problems.</p>
+      <section className={`${styles.section} ${styles.research}`} id="research" aria-labelledby="research-heading">
+        <div className="wrap">
+          <div className={styles.sectionHeader}>
+            <h2 id="research-heading"><ScrollReveal>Papers &amp; patents.</ScrollReveal></h2>
+          </div>
+          <PapersPatents />
         </div>
-        <PapersPatents />
       </section>
-      <section className={styles.connect} aria-labelledby="connect-heading">
-        <p className="eyebrow">KEEP IN TOUCH</p>
-        <h2 id="connect-heading">Good things start with a conversation.</h2>
-        <a className="button" href="mailto:habeeb@hooshmandenterprsies.com">Say hello <span aria-hidden="true">↗</span></a>
+      <section className={styles.connect} id="contact" aria-labelledby="connect-heading">
+        <div className="wrap">
+          <div><h2 id="connect-heading">Let’s connect.</h2></div>
+          <a className="button" href="mailto:habeeb@hooshmandenterprsies.com">Get in touch <span aria-hidden="true">↗</span></a>
+        </div>
       </section>
     </main>
     <Footer />

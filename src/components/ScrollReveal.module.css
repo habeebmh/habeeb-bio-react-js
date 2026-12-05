@@ -1,0 +1,9 @@
+.reveal { display: block; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { view-timeline-name: --word-reveal; view-timeline-axis: block; }
+    .word { animation: word-reveal linear both; animation-timeline: --word-reveal; animation-range: cover var(--start) cover var(--end); }
+  }
+}
+@keyframes word-reveal { from { opacity: .78; } to { opacity: 1; } }
+.reveal a:focus-visible .word { animation: none; opacity: 1; }

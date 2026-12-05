@@ -1,7 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-type="service" data-radius="soft">
   <head>
     <meta charset="utf-8" />
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      (() => {
+        let saved;
+        try { saved = localStorage.getItem('theme'); } catch { /* Storage may be disabled. */ }
+        const theme = saved === 'dark' || saved === 'light' ? saved : (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#141c1e' : '#ffffff';
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
     
     <title>Habeeb Hooshmand | Engineer, Entrepreneur, DJ &amp; Referee</title>
     <meta name="description" content="Habeeb Hooshmand, known as Habeeb, is a Dallas-based Staff Software Engineer, entrepreneur, DJ, and soccer referee. Explore his work, career, and research." />
