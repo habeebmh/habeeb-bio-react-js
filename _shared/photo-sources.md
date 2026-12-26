@@ -27,11 +27,8 @@ These are public URLs. Nothing in the repo references them. They are not removed
 | `HabeebImage.jpg` | 1136x1667 |
 | `HabeebImage.webp` | 1136x1667 |
 | `HooshmandEnterprisesLogo.png` | 180x180 |
-| `habeeb-logo.png` | 1500x1500 |
-| `habeeb-sign-black.png` | 1500x1500 |
-| `habeeb-sign-white.png` | 1500x1500 |
 
-The page no longer uses `habeeb-logo.png`, `habeeb-sign-black.png` or `habeeb-sign-white.png`, and neither `index.html` nor `public/site.webmanifest` references them. `public/OGImage.jpg` also shows the signature and is referenced by neither.
+The signature images (`habeeb-logo.png`, `habeeb-sign-black.png`, `habeeb-sign-white.png` and `public/OGImage.jpg`) were removed on 2026-12-26 at the owner's request. Do not add them back.
 
 ## Adding a photograph
 
