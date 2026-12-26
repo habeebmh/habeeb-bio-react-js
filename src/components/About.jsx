@@ -1,33 +1,55 @@
 import styles from './About.module.css';
 
+const external = { target: '_blank', rel: 'noopener noreferrer' };
+
 const About = () => (
   <section id="about" className={styles.about} aria-labelledby="intro-heading">
-    <div className={styles.hero}>
-      <div className={styles.intro}>
-        <p className="eyebrow"><span className={styles.locationDot} /> DALLAS, TEXAS</p>
-        <h1 id="intro-heading">Habeeb<br /><span>Hooshmand.</span></h1>
-        <p className={styles.roles}>Engineer. Entrepreneur.<br />DJ. Referee.</p>
-        <p className={styles.description}>I build software, bring people together through music, and stay close to the game. Different worlds. The same curiosity.</p>
-        <div className={styles.actions}><a className="button" href="#experience">Explore my work <span aria-hidden="true">↓</span></a><a href="https://nightmethodagency.com/habeeb" target="_blank" rel="noopener noreferrer" className={styles.music}>Discover my music <span aria-hidden="true">↗</span></a></div>
-        <div className={styles.socials} aria-label="Social profiles">
-          <a href="https://www.linkedin.com/in/habeebhooshmand/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a href="https://github.com/habeebmh" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a href="https://www.instagram.com/iamhabeebh/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-          <a href="https://scholar.google.com/citations?user=iP66x48AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Scholar ↗</a>
-        </div>
+    <figure className={styles.portrait}>
+      <img
+        src="/assets/portrait-1200.webp"
+        srcSet="/assets/portrait-800.webp 800w, /assets/portrait-1200.webp 1200w, /assets/portrait-1600.webp 1600w, /assets/portrait-2400.webp 2400w"
+        sizes="(min-width: 1024px) 46vw, 100vw"
+        alt="Habeeb Hooshmand in a professional studio portrait"
+        width="1600"
+        height="2400"
+        fetchPriority="high"
+      />
+      <figcaption>Habeeb Hooshmand · Dallas, Texas</figcaption>
+    </figure>
+    <div className={styles.signature}>
+      <img src="/assets/habeeb-sign-white.png" alt="" aria-hidden="true" width="1500" height="1500" />
+    </div>
+    <div className={styles.intro}>
+      <h1 id="intro-heading">Habeeb Hooshmand.</h1>
+      <p className={styles.role}>Staff Software Engineer at Self · Dallas, Texas</p>
+      <p className={styles.sentence}>I build software, bring people together through music, and stay close to the game. Different worlds. The same curiosity.</p>
+      <p className={styles.education}>Texas A&M University / Class of 2019</p>
+      <a className="button" href="mailto:habeeb@hooshmandenterprises.com">Get in touch</a>
+      <div className={styles.profiles}>
+        <a href="https://www.linkedin.com/in/habeebhooshmand/" {...external}>LinkedIn</a>
+        <a href="https://github.com/habeebmh" {...external}>GitHub</a>
+        <a href="https://www.instagram.com/iamhabeebh/" {...external}>Instagram</a>
+        <a href="https://scholar.google.com/citations?user=iP66x48AAAAJ&hl=en" {...external}>Scholar</a>
       </div>
-      <figure className={styles.portrait}>
-        <img src="/assets/HabeebPortrait.webp" alt="Habeeb Hooshmand in a professional studio portrait" width="1000" height="1500" />
-        <figcaption><span>A little bit of everything.</span></figcaption>
-      </figure>
+      <ul className={styles.facets}>
+        <li>
+          <a className={styles.facet} href="#experience">Engineering</a>
+          <span>Staff Software Engineer at <a href="https://www.self.inc" {...external}>Self</a></span>
+        </li>
+        <li>
+          <a className={styles.facet} href="https://hooshmandenterprises.com" {...external}>Entrepreneurship</a>
+          <span>Founder of <a href="https://hooshmandenterprises.com" {...external}>Hooshmand Enterprises</a></span>
+        </li>
+        <li>
+          <a className={styles.facet} href="https://nightmethodagency.com/habeeb" {...external}>Music</a>
+          <span>House DJ & producer. <a href="https://nightmethodagency.com/habeeb" {...external}>Behind the decks</a></span>
+        </li>
+        <li>
+          <a className={styles.facet} href="https://apps.apple.com/us/app/refclock-timer/id6476637373" {...external}>On the pitch</a>
+          <span>Soccer referee in the NCAA, MASL & lower division pro leagues.</span>
+        </li>
+      </ul>
     </div>
-    <div className={styles.facets}>
-      <div><span className={styles.number}>01</span><h2>Engineering</h2><p>Staff Software Engineer at <a href="https://www.self.inc" target="_blank" rel="noopener noreferrer">Self ↗</a></p></div>
-      <div><span className={styles.number}>02</span><h2>Entrepreneurship</h2><p>Founder of <a href="https://hooshmandenterprises.com" target="_blank" rel="noopener noreferrer">Hooshmand Enterprises ↗</a></p></div>
-      <div><span className={styles.number}>03</span><h2>Music</h2><p>House DJ & producer.<br /><a href="https://nightmethodagency.com/habeeb" target="_blank" rel="noopener noreferrer">Behind the decks ↗</a></p></div>
-      <div><span className={styles.number}>04</span><h2>On the pitch</h2><p>Soccer referee in the NCAA, MASL & lower division pro leagues.</p></div>
-    </div>
-    <p className={styles.education}>Texas A&M University <span> / </span> Class of 2019</p>
   </section>
 );
 export default About;

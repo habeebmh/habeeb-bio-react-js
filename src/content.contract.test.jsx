@@ -78,11 +78,49 @@ describe('About', () => {
     expect(screen.getByAltText('Habeeb Hooshmand in a professional studio portrait')).toBeInTheDocument();
   });
 
-  test.todo('Task 2: shows the role line "Staff Software Engineer at Self · Dallas, Texas"');
-  test.todo('Task 2: has one "Get in touch" button that opens the mail link');
-  test.todo('Task 2: shows the signature image, aria-hidden with empty alt');
-  test.todo('Task 2: captions the portrait "Habeeb Hooshmand · Dallas, Texas"');
-  test.todo('Task 2: links the Engineering, Entrepreneurship, Music and On the pitch lines');
+  test('shows the role line "Staff Software Engineer at Self · Dallas, Texas"', () => {
+    render(<Biography />);
+    expectText('Staff Software Engineer at Self · Dallas, Texas');
+  });
+
+  test('has one "Get in touch" button that opens the mail link', () => {
+    render(<Biography />);
+    const buttons = screen.getAllByRole('link', { name: 'Get in touch' });
+    expect(buttons).toHaveLength(1);
+    expect(buttons[0]).toHaveAttribute('href', MAIL);
+    expect(buttons[0]).toHaveClass('button');
+  });
+
+  test('shows the signature image, aria-hidden with empty alt', () => {
+    render(<Biography />);
+    const signature = document.querySelector('#about img[src="/assets/habeeb-sign-white.png"]');
+    expect(signature).toHaveAttribute('alt', '');
+    expect(signature).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  test('captions the portrait "Habeeb Hooshmand · Dallas, Texas"', () => {
+    render(<Biography />);
+    const portrait = screen.getByAltText('Habeeb Hooshmand in a professional studio portrait');
+    expect(portrait.closest('figure').querySelector('figcaption')).toHaveTextContent('Habeeb Hooshmand · Dallas, Texas');
+    for (const width of [800, 1200, 1600, 2400]) {
+      expect(portrait.getAttribute('srcset')).toContain(`/assets/portrait-${width}.webp ${width}w`);
+    }
+  });
+
+  test('links the Engineering, Entrepreneurship, Music and On the pitch lines', () => {
+    render(<Biography />);
+    const about = document.getElementById('about');
+    for (const [name, href] of [
+      ['Engineering', '#experience'],
+      ['Entrepreneurship', 'https://hooshmandenterprises.com'],
+      ['Music', 'https://nightmethodagency.com/habeeb'],
+      ['On the pitch', 'https://apps.apple.com/us/app/refclock-timer/id6476637373'],
+    ]) {
+      const link = within(about).getByRole('link', { name });
+      expect(link).toHaveAttribute('href', href);
+      if (href.startsWith('https:')) expectExternal(link);
+    }
+  });
 });
 
 describe('Experience, Earlier roles and Ventures', () => {
