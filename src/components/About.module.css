@@ -26,11 +26,14 @@
 @media (min-width: 640px) and (max-width: 1023px), (min-width: 1200px) {
   .facets li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: baseline; }
 }
+@media (max-width: 1023px) {
+  .portrait figcaption { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 @media (min-width: 1024px) {
   .about { --sig: clamp(260px, 34vw, 520px); --overlap: calc(var(--sig) * .3); display: grid; grid-template-columns: 46% minmax(0, 1fr); align-items: start; padding-bottom: 72px; }
   .portrait { grid-column: 1; grid-row: 1; width: 100%; margin: 0; }
   .portrait img { height: min(100svh, 900px); aspect-ratio: auto; }
   .portrait figcaption { padding-left: max(clamp(20px, 5vw, 56px), calc(50vw - 564px)); }
   .signature { top: max(calc(min(100svh, 900px) * .45), calc(min(100svh, 900px) - var(--sig) * .704 - 120px)); left: calc(46% - var(--sig) + var(--overlap)); }
-  .intro { grid-column: 2; grid-row: 1; max-width: calc(var(--overlap) + 650px); margin: 0; padding: clamp(16px, 4svh, 56px) clamp(20px, 4vw, 56px) 0 calc(var(--overlap) + 32px); }
+  .intro { grid-column: 2; grid-row: 1; max-width: none; margin: 0; padding: clamp(16px, 4svh, 56px) max(clamp(20px, 5vw, 56px), calc(50vw - 564px)) 0 calc(var(--overlap) + 32px); }
 }
