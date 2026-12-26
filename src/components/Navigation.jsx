@@ -1,13 +1,14 @@
 import styles from './Navigation.module.css';
 
 const Navigation = () => (
-  <nav className={styles.nav} aria-label="Main navigation">
-    <a className={styles.brand} href="/#top" aria-label="Habeeb Hooshmand home">hh<span>.</span></a>
+  <nav className={`wrap ${styles.nav}`} aria-label="Main navigation">
+    <a className={styles.brand} href="/#top" aria-label="Habeeb Hooshmand home">
+      <img src="/assets/habeeb-sign-white.png" alt="" width="56" height="56" />
+    </a>
     <div className={styles.items}>
-      <a href="/#about">About</a>
       <a href="/#experience">Experience</a>
       <a href="/#research">Research</a>
-      <a className={styles.contact} href="mailto:habeeb@hooshmandenterprsies.com">Let’s connect <span aria-hidden="true">↗</span></a>
+      <a href="/#contact">Contact</a>
     </div>
   </nav>
 );
