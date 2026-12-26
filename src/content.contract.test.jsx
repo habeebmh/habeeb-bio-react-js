@@ -389,7 +389,7 @@ describe('Outside engineering', () => {
   });
 
   test.each([
-    ['Habeeb smiling at the decks during a set', 'outside-decks', [540, 1066], '1066', '1600', '(min-width: 1024px) 360px, 320px'],
+    ['Habeeb smiling at the decks during a set', 'outside-decks', [540, 1066], '1066', '1600', '(min-width: 1024px) 360px, 100vw'],
     ['A full venue seen from the balcony, with the Habeeb signature on the stage screen', 'outside-room', [800, 1280, 1920, 2560], '2560', '1440', '(min-width: 1296px) 1240px, 100vw'],
   ])('shows the photograph "%s" from derivatives that exist', (alt, name, widths, width, height, sizes) => {
     render(<Biography />);

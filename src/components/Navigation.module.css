@@ -4,4 +4,5 @@
 .items { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; font-size: 15px; font-weight: 500; }
 .items a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration-color: transparent; }
 .items a:hover { text-decoration-color: var(--accent); }
-@media (max-width: 700px) { .nav { min-height: 80px; gap: 8px 16px; } .items { column-gap: 18px; } }
+@media (max-width: 700px) { .nav { min-height: 80px; gap: 8px; } .brand { align-items: center; width: 40px; min-height: 44px; } .brand img { flex: none; margin-left: -8px; } .items { column-gap: clamp(8px, 2.5vw, 16px); font-size: clamp(12.5px, 3.6vw, 15px); } }
+@media (max-width: 359px) { .nav { column-gap: 4px; } .items { column-gap: 7px; } .brand { width: 32px; } .brand img { width: 48px; height: 48px; margin-left: -7px; } }
