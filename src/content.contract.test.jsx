@@ -19,9 +19,9 @@ const expectExternal = (link) => {
   expect(link).toHaveAttribute('rel', 'noopener noreferrer');
 };
 
-const expectText = (text) => {
+const expectText = (text, root = document.body) => {
   const matcher = (_, element) => element.textContent.replace(/\s+/g, ' ').trim() === text;
-  expect(screen.getAllByText(matcher).length, text).toBeGreaterThan(0);
+  expect(within(root).getAllByText(matcher).length, text).toBeGreaterThan(0);
 };
 
 const expectLink = (name, href) => {
@@ -195,11 +195,121 @@ describe('Experience, Earlier roles and Ventures', () => {
     expect(screen.getByRole('heading', { name: 'Famous in Dallas' }).closest('a')).toBeNull();
   });
 
-  test.todo('Task 3: heads the earlier roles "Before that"');
-  test.todo('Task 3: heads the ventures "Built on the side"');
-  test.todo('Task 3: orders the h3s Self, Capital One, Texas A&M, Hooshmand Enterprises, Famous in Dallas');
-  test.todo('Task 3: links RefReport to https://refreport.net and nothing to refereport.net');
-  test.todo('Task 3: shows the Self event photo and the two linked site screenshots');
+  test('heads the earlier roles "Before that"', () => {
+    render(<Biography />);
+    const heading = screen.getByRole('heading', { level: 2, name: 'Before that' });
+    const section = document.getElementById('earlier');
+    expect(section).toContainElement(heading);
+    expect(section).toHaveAttribute('aria-labelledby', heading.id);
+    for (const name of ['Capital One', 'Texas A&M University (InfoLab)']) {
+      expect(within(section).getByRole('heading', { level: 3, name })).toBeInTheDocument();
+    }
+  });
+
+  test('heads the ventures "Built on the side"', () => {
+    render(<Biography />);
+    const heading = screen.getByRole('heading', { level: 2, name: 'Built on the side' });
+    const section = document.getElementById('ventures');
+    expect(section).toContainElement(heading);
+    expect(section).toHaveAttribute('aria-labelledby', heading.id);
+    for (const name of ['Hooshmand Enterprises', 'Famous in Dallas']) {
+      expect(within(section).getByRole('heading', { level: 3, name })).toBeInTheDocument();
+    }
+  });
+
+  test('orders the h3s Self, Capital One, Texas A&M, Hooshmand Enterprises, Famous in Dallas', () => {
+    render(<Biography />);
+    const organisations = screen.getAllByRole('heading', { level: 3 }).filter(heading => !heading.closest('#research'));
+    expect(organisations.map(heading => heading.textContent)).toEqual([
+      'Self', 'Capital One', 'Texas A&M University (InfoLab)', 'Hooshmand Enterprises', 'Famous in Dallas',
+    ]);
+  });
+
+  test.each([
+    ['Self', 'Feb 2022 — Present', [
+      ['Staff Software Engineer', 'Mar 2024 to Present', [
+        'Staff Engineer leading the Customer Experience team.',
+        'Owner of the Self App and Web experiences.',
+        'Company AI Champion.',
+        'Responsible for cross-sell and up-sell initiatives and integrations with third-party vendors.',
+        'Stack: React.js and React Native (front end); Python and Node.js (back end); Bitrise (builds); AWS; LaunchDarkly (experimentation); Contentful (CMS).',
+      ]],
+      ['Senior Software Engineer', 'Feb 2022 to Mar 2024', [
+        'Senior Front End Engineer on the Marketplace team.',
+        'Leader of projects in the front end work-stream on the App and Website.',
+        'Integrating with several third parties to bring offers to customers.',
+      ]],
+    ]],
+    ['Capital One', 'Aug 2019 — Feb 2022', [
+      ['Software Engineer', 'Jul 2020 to Feb 2022', [
+        'Front end lead working in Shared Tech.',
+        'Subject matter expert on Web Components (using Lit).',
+        'Building AI driven solution for compliance advisors to easily consume trending FTC/FDIC data.',
+      ]],
+      ['Associate Software Engineer', 'Aug 2019 to Jul 2020', ['Working on post-origination flow for Auto Refinance.']],
+    ]],
+    ['Texas A&M University (InfoLab)', 'Jan 2017 — Jun 2019', [
+      ['Research Assistant', 'Jan 2017 to May 2019', [
+        'Research Assistant for InfoLab.',
+        'Advised by Dr. James Caverlee.',
+        'Researched user misbehavior on social media.',
+      ]],
+    ]],
+    ['Hooshmand Enterprises', 'May 2022 — Present', [
+      ['Founder', 'May 2022 to Present', [
+        'Projects & Partnerships:',
+        'Logic Mosaic — A geometric block puzzle game with solo play, daily challenges, and multiplayer.',
+        'RefReport — Digital reporting for sports officials.',
+        'DFOA — Football official draft software.',
+        'RefClock Timer — Timer app for soccer referees.',
+      ]],
+    ]],
+    ['Famous in Dallas', 'June 2026 — Present', [
+      ['Investor', 'June 2026 to Present', [
+        'Investor in an independent fashion brand based in Dallas, Texas.',
+        'View the collection',
+      ]],
+    ]],
+  ])('keeps the dates, roles and lines of %s under that employer', (name, dates, roles) => {
+    render(<Biography />);
+    const entry = screen.getByRole('heading', { level: 3, name }).closest('article');
+    expect(within(entry).getAllByRole('heading', { level: 3 })).toHaveLength(1);
+    expectText(dates, entry);
+    expect(within(entry).getAllByRole('heading', { level: 4 }).map(heading => heading.textContent))
+      .toEqual(roles.map(([title]) => title));
+    for (const [title, roleDates, lines] of roles) {
+      const role = within(entry).getByRole('heading', { level: 4, name: title }).closest('section');
+      for (const line of [roleDates, ...lines]) expectText(line, role);
+    }
+  });
+
+  test('links RefReport to https://refreport.net and nothing to refereport.net', () => {
+    render(<Biography />);
+    const link = screen.getByRole('link', { name: 'RefReport' });
+    expect(link).toHaveAttribute('href', 'https://refreport.net');
+    expectExternal(link);
+    for (const other of screen.getAllByRole('link')) expect(other.getAttribute('href')).not.toContain('refereport.net');
+  });
+
+  test('shows the Self event photo and the two linked site screenshots', () => {
+    render(<Biography />);
+    const photo = screen.getByAltText('Habeeb Hooshmand at an event in front of a Self backdrop');
+    expect(photo).toHaveAttribute('src', '/assets/HabeebImage.webp');
+    expect(photo.closest('figure')).not.toBeNull();
+    expect(screen.getByRole('heading', { level: 3, name: 'Self' }).closest('article')).toContainElement(photo);
+    for (const [alt, src, href] of [
+      ['Logic Mosaic website showing its geometric puzzle game and characters', '/assets/logic-mosaic-preview.jpg', 'https://logicmosaic.app'],
+      ['RefReport website showing digital match reporting for sports officials', '/assets/refreport-preview.jpg', 'https://refreport.net'],
+    ]) {
+      const image = screen.getByAltText(alt);
+      expect(image).toHaveAttribute('src', src);
+      expect(image).toHaveAttribute('loading', 'lazy');
+      expect(image).toHaveAttribute('width', '1200');
+      expect(image).toHaveAttribute('height', '900');
+      expect(image.closest('a')).toHaveAttribute('href', href);
+      expectExternal(image.closest('a'));
+    }
+  });
 });
 
 describe('Papers and patents', () => {

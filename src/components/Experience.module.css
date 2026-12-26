@@ -1,0 +1,8 @@
+.frame { container-type: inline-size; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.photo { width: 100%; max-width: 440px; margin: 0; aspect-ratio: 1136 / 1667; overflow: hidden; border-radius: 4px; background: var(--raised); }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@container (min-width: 640px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 280px; align-items: start; }
+  .photo { margin-top: 32px; }
+}
