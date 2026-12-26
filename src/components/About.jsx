@@ -16,9 +16,6 @@ const About = () => (
       />
       <figcaption>Habeeb Hooshmand · Dallas, Texas</figcaption>
     </figure>
-    <div className={styles.signature}>
-      <img src="/assets/habeeb-sign-white.png" alt="" aria-hidden="true" width="1500" height="1500" />
-    </div>
     <div className={styles.intro}>
       <h1 id="intro-heading">Habeeb Hooshmand.</h1>
       <p className={styles.role}>Staff Software Engineer at Self · Dallas, Texas</p>

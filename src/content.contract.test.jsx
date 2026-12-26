@@ -1,4 +1,3 @@
-import { existsSync } from 'node:fs';
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, test } from 'vitest';
 import Biography from './pages/Biography';
@@ -30,13 +29,12 @@ const expectLink = (name, href) => {
 };
 
 describe('Navigation', () => {
-  test('has the signature brand, the skip link and the section links', () => {
+  test('has the name as brand, the skip link and the section links', () => {
     render(<Biography />);
     const nav = screen.getByRole('navigation', { name: 'Main navigation' });
-    const brand = within(nav).getByRole('link', { name: 'Habeeb Hooshmand home' });
+    const brand = within(nav).getByRole('link', { name: /Habeeb Hooshmand/ });
     expect(brand).toHaveAttribute('href', '/#top');
-    expect(brand.querySelector('img')).toHaveAttribute('src', '/assets/habeeb-sign-white.png');
-    expect(brand.querySelector('img')).toHaveAttribute('alt', '');
+    expect(brand).toHaveTextContent('Habeeb Hooshmand');
     for (const [name, href] of [['Experience', '/#experience'], ['Research', '/#research'], ['Contact', '/#contact']]) {
       expect(within(nav).getByRole('link', { name })).toHaveAttribute('href', href);
     }
@@ -51,7 +49,7 @@ describe('Navigation', () => {
     const nav = screen.getByRole('navigation', { name: 'Main navigation' });
     expect(within(nav).getByRole('link', { name: 'Outside' })).toHaveAttribute('href', '/#outside');
     expect(within(nav).getAllByRole('link').map(link => link.textContent))
-      .toEqual(['', 'Experience', 'Research', 'Outside', 'Contact']);
+      .toEqual(['Habeeb Hooshmand', 'Experience', 'Research', 'Outside', 'Contact']);
   });
 });
 
@@ -60,6 +58,7 @@ describe('About', () => {
     render(<Biography />);
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(screen.getByRole('heading', { level: 1, name: /^Habeeb\s*Hooshmand\.$/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Habeeb Hooshmand.');
     for (const text of [
       'I build software, bring people together through music, and stay close to the game. Different worlds. The same curiosity.',
       'Texas A&M University / Class of 2019',
@@ -96,13 +95,6 @@ describe('About', () => {
     expect(buttons).toHaveLength(1);
     expect(buttons[0]).toHaveAttribute('href', MAIL);
     expect(buttons[0]).toHaveClass('button');
-  });
-
-  test('shows the signature image, aria-hidden with empty alt', () => {
-    render(<Biography />);
-    const signature = document.querySelector('#about img[src="/assets/habeeb-sign-white.png"]');
-    expect(signature).toHaveAttribute('alt', '');
-    expect(signature).toHaveAttribute('aria-hidden', 'true');
   });
 
   test('captions the portrait "Habeeb Hooshmand · Dallas, Texas"', () => {
@@ -393,17 +385,29 @@ describe('Outside engineering', () => {
     }
   });
 
-  test.each([
-    ['Habeeb smiling at the decks during a set', 'outside-decks', [540, 1066], '1066', '1600', '(min-width: 600px) 360px, 100vw'],
-    ['A full venue seen from the balcony, with the Habeeb signature on the stage screen', 'outside-room', [800, 1280, 1920, 2560], '2560', '1440', '(min-width: 1296px) 1240px, 100vw'],
-  ])('shows the photograph "%s" from derivatives that exist', (alt, name, widths, width, height, sizes) => {
+  test('lists the two pursuits as a list of two', () => {
     render(<Biography />);
-    const photo = within(document.getElementById('outside')).getByAltText(alt);
-    for (const [attribute, value] of [['width', width], ['height', height], ['sizes', sizes], ['loading', 'lazy'], ['decoding', 'async']]) {
-      expect(photo).toHaveAttribute(attribute, value);
+    const items = within(within(document.getElementById('outside')).getByRole('list')).getAllByRole('listitem');
+    expect(items).toHaveLength(2);
+  });
+});
+
+describe('Photographs', () => {
+  test('shows no signature, logo mark or nightlife image', () => {
+    render(<Biography />);
+    for (const image of document.querySelectorAll('img')) {
+      expect(image.getAttribute('src')).not.toMatch(/sign|habeeb-logo|outside-/);
     }
-    expect(photo.getAttribute('srcset')).toBe(widths.map(w => `/assets/${name}-${w}.webp ${w}w`).join(', '));
-    for (const w of widths) expect(existsSync(`public/assets/${name}-${w}.webp`), `${name}-${w}`).toBe(true);
+  });
+
+  test('shows only the portrait, the organisation logos, the Self event photo and the two screenshots', () => {
+    render(<Biography />);
+    const families = [...document.querySelectorAll('img')]
+      .map(image => image.getAttribute('src').replace(/^\/assets\/|(-\d+)?\.\w+$/g, ''));
+    expect([...new Set(families)].sort()).toEqual([
+      'CapitalOneLogo', 'FamousInDallasLogo', 'HabeebImage', 'HooshmandEnterprisesLogo',
+      'SelfLogo', 'logic-mosaic-preview', 'portrait', 'refreport-preview',
+    ]);
   });
 });
 

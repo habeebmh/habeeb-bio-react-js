@@ -8,7 +8,7 @@ This repo produces Habeeb Hooshmand's single-page site: Vite and React, built to
 |---|---|
 | `src/components/` | one file per page section, plus `Entry` (shared entry layout), `Navigation` and `Footer`; [src/CONTEXT.md](src/CONTEXT.md) lists them |
 | `src/pages/Biography.jsx` | section order on the page |
-| `public/assets/` | photographs, logos and the signature |
+| `public/assets/` | photographs and logos, plus signature images the page does not use |
 | `_shared/` | factory: design direction and photo sources |
 | `_archive/` | dead files, see [_archive/README.md](_archive/README.md) |
 
