@@ -1,0 +1,15 @@
+.entry { padding-block: 40px; border-top: 1px solid var(--line); }
+.entry:first-of-type { padding-top: 0; border-top: 0; }
+.entry:last-of-type { padding-bottom: 0; }
+.header { display: flex; align-items: center; gap: 16px; }
+.logo { display: grid; flex: 0 0 48px; place-items: center; width: 48px; height: 48px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--text); font-size: 14px; font-weight: 600; }
+.logo img { display: block; width: 36px; height: 36px; object-fit: contain; }
+.light { background: var(--text); color: var(--ground); }
+.name { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.3; }
+.dates { margin: 0; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.role { margin-top: 32px; }
+.roleTitle { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.4; }
+.role p:not(.dates) { max-width: 56ch; margin: 8px 0 0; }
+.role ul { margin: 8px 0 0; padding-left: 20px; }
+.role li { max-width: 56ch; margin-top: 6px; }
+.role li::marker { color: var(--muted); }

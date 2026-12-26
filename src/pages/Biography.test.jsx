@@ -28,7 +28,7 @@ test('every local navigation link resolves to a section on the page', () => {
   expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
 });
 
-test('renders the biography through the application router and theme', () => {
+test('the app root renders the name heading and the current employer', () => {
   render(<App />);
   expect(screen.getByRole('heading', { level: 1, name: /^Habeeb\s*Hooshmand\.$/ })).toBeInTheDocument();
   expect(screen.getByRole('heading', { level: 3, name: 'Self' })).toBeInTheDocument();
@@ -44,6 +44,19 @@ test('readers can expand and collapse publication abstracts', async () => {
   expect(details).toHaveAttribute('open');
   await user.click(summary);
   expect(details).not.toHaveAttribute('open');
+});
+
+test('every abstract is a native disclosure reached with Tab in reading order', async () => {
+  const user = userEvent.setup();
+  render(<Biography />);
+  const summaries = screen.getAllByText('Read abstract');
+  for (const summary of summaries) {
+    for (let presses = 0; presses < 200 && document.activeElement !== summary; presses++) await user.tab();
+    expect(summary).toHaveFocus();
+    expect(summary.tagName).toBe('SUMMARY');
+    expect(summary.parentElement.tagName).toBe('DETAILS');
+    expect(summary.parentElement.firstElementChild).toBe(summary);
+  }
 });
 
 test('keeps Self first and links the Famous in Dallas collection from its body', () => {

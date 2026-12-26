@@ -1,4 +1,4 @@
-import { Typography, Link } from '@mui/material';
+import useInView from '../hooks/useInView';
 import styles from './PapersPatents.module.css';
 
 
@@ -54,25 +54,29 @@ export const papers = [
   },
 ];
 
-const PapersPatents = () => (
-  <div>
-    {papers.map((paper) => (
-      <article className={styles.paper} key={paper.url}>
-        <span className={styles.year}>{paper.year}</span>
-        <div>
-          <Typography component="h3" variant="h6" className={styles.title}>
-            <Link href={paper.url} target="_blank" rel="noopener noreferrer">{paper.title} <span aria-hidden="true">↗</span></Link>
-          </Typography>
-          <p className={styles.authors}>{paper.authors}</p>
-          <details className={styles.abstract}>
-            <summary>Read abstract</summary>
-            <Typography variant="body2">{paper.description}</Typography>
-          </details>
-        </div>
-      </article>
-    ))}
-    <a className={styles.scholar} href="https://scholar.google.com/citations?user=iP66x48AAAAJ" target="_blank" rel="noopener noreferrer">View all papers & patents on Google Scholar ↗</a>
-  </div>
-);
+const PapersPatents = () => {
+  const list = useInView();
+
+  return (
+    <>
+      <ol className={styles.list} ref={list} role="list">
+        {papers.map((paper, index) => (
+          <li className={styles.paper} key={paper.url} style={{ '--i': index }}>
+            <span className={styles.year}>{paper.year}</span>
+            <h3 className={styles.title}>
+              <a href={paper.url} target="_blank" rel="noopener noreferrer">{paper.title}</a>
+            </h3>
+            <p className={styles.authors}>{paper.authors}</p>
+            <details>
+              <summary className={styles.summary}>Read abstract</summary>
+              <p className={styles.abstract}>{paper.description}</p>
+            </details>
+          </li>
+        ))}
+      </ol>
+      <a className={styles.scholar} href="https://scholar.google.com/citations?user=iP66x48AAAAJ" target="_blank" rel="noopener noreferrer">View all papers & patents on Google Scholar</a>
+    </>
+  );
+};
 
 export default PapersPatents;
