@@ -59,7 +59,7 @@ const PapersPatents = () => {
 
   return (
     <>
-      <ol className={styles.list} ref={list}>
+      <ol className={styles.list} ref={list} role="list">
         {papers.map((paper, index) => (
           <li className={styles.paper} key={paper.url} style={{ '--i': index }}>
             <span className={styles.year}>{paper.year}</span>

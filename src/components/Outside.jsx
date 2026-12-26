@@ -31,7 +31,7 @@ const Outside = () => {
           className={styles.decks}
           src="/assets/outside-decks-540.webp"
           srcSet="/assets/outside-decks-540.webp 540w, /assets/outside-decks-1066.webp 1066w"
-          sizes="(min-width: 1024px) 360px, 100vw"
+          sizes="(min-width: 600px) 360px, 100vw"
           alt="Habeeb smiling at the decks during a set"
           width="1066"
           height="1600"

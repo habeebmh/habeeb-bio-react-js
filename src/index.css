@@ -14,6 +14,7 @@ h2 { font-family: 'Anton', 'Public Sans', sans-serif; font-weight: 400; line-hei
 a { color: var(--accent); text-underline-offset: 4px; text-decoration-color: var(--muted); transition: text-decoration-color 150ms ease-out; }
 a:hover { text-decoration-color: var(--accent); }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+#main { overflow-x: clip; }
 .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 56px); }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 24px; border-radius: 4px; background: var(--accent); color: var(--ground); font-weight: 600; text-decoration: none; transition: transform 100ms ease-out; }
 .button:active { transform: scale(.98); }

@@ -346,6 +346,11 @@ describe('Papers and patents', () => {
     expectExternal(scholar);
   });
 
+  test('keeps the list role on the papers list for Safari and VoiceOver', () => {
+    render(<Biography />);
+    expect(document.querySelector('#research ol')).toHaveAttribute('role', 'list');
+  });
+
   test('lists the five records in order with the owner bold in each author list', () => {
     render(<Biography />);
     const rows = within(within(document.getElementById('research')).getByRole('list')).getAllByRole('listitem');
@@ -389,7 +394,7 @@ describe('Outside engineering', () => {
   });
 
   test.each([
-    ['Habeeb smiling at the decks during a set', 'outside-decks', [540, 1066], '1066', '1600', '(min-width: 1024px) 360px, 100vw'],
+    ['Habeeb smiling at the decks during a set', 'outside-decks', [540, 1066], '1066', '1600', '(min-width: 600px) 360px, 100vw'],
     ['A full venue seen from the balcony, with the Habeeb signature on the stage screen', 'outside-room', [800, 1280, 1920, 2560], '2560', '1440', '(min-width: 1296px) 1240px, 100vw'],
   ])('shows the photograph "%s" from derivatives that exist', (alt, name, widths, width, height, sizes) => {
     render(<Biography />);

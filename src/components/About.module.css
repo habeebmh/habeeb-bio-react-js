@@ -1,9 +1,8 @@
-:global(#main) { overflow-x: clip; }
-.about { --photo: min(100vw, 560px); --sig: min(62vw, 300px); position: relative; margin-inline: calc(50% - 50vw); padding-bottom: 56px; scroll-margin-top: 24px; }
+.about { --photo: min(100vw, 560px); --tall: 1.25; --lift: 12px; --sig: min(62vw, 300px); position: relative; margin-inline: calc(50% - 50vw); padding-bottom: 56px; scroll-margin-top: 24px; }
 .portrait { width: var(--photo); margin: 0 auto; }
 .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
 .portrait figcaption { padding: 10px clamp(20px, 5vw, 56px) 0; font-size: 14px; color: var(--muted); }
-.signature { position: absolute; z-index: 1; top: calc(var(--photo) * 1.25 - var(--sig) * .704 - 12px); left: calc(50% - var(--photo) / 2 + 16px); width: var(--sig); aspect-ratio: 1000 / 704; overflow: hidden; pointer-events: none; }
+.signature { position: absolute; z-index: 1; top: calc(var(--photo) * var(--tall) - var(--sig) * .704 - var(--lift)); left: calc(50% - var(--photo) / 2 + 16px); width: var(--sig); aspect-ratio: 1000 / 704; overflow: hidden; pointer-events: none; }
 .signature img { display: block; width: 150%; height: auto; margin: -34.8% 0 0 -24.1%; }
 :global(html.motion-ok) .signature { animation: sign 900ms cubic-bezier(.22, 1, .36, 1) 150ms both; }
 @keyframes sign { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
@@ -22,6 +21,11 @@
 .facet:hover { color: var(--accent); }
 @media (max-width: 700px) {
   .facets span a { padding-block: 14px; }
+}
+@media (max-width: 639px) {
+  .about { --tall: 1; --lift: -20px; }
+  .portrait img { aspect-ratio: 1 / 1; object-position: 50% 15%; }
+  .facets li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; align-items: baseline; padding-block: 2px; }
 }
 @media (min-width: 640px) and (max-width: 1023px), (min-width: 1200px) {
   .facets li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: baseline; }
