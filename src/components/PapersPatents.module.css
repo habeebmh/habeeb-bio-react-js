@@ -1,6 +1,7 @@
 .list { margin: 0; padding: 0; list-style: none; }
 .paper { padding-bottom: 24px; }
-.paper::before { content: ''; display: block; height: 1px; margin-bottom: 24px; background: var(--line); }
+.paper::before { content: ''; display: block; height: 1px; margin-bottom: 24px; background: var(--line); transform-origin: left; transition: transform 500ms cubic-bezier(.22, 1, .36, 1) calc(var(--i) * 60ms); }
+:global(html.motion-ok) .list:not([data-seen]) .paper::before { transform: scaleX(0); }
 .year { display: block; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
 .title { max-width: 68ch; margin: 4px 0 8px; font-size: 18px; font-weight: 600; line-height: 1.4; overflow-wrap: break-word; }
 .authors { max-width: 68ch; margin: 0 0 4px; color: var(--muted); font-size: 15px; }
