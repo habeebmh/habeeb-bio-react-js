@@ -1,0 +1,69 @@
+# Design direction: what the page should look, feel and move like
+
+The owner approved this on 2026-12-26. The reader is a hiring or engineering peer who checks title, employers and patents, then emails or opens LinkedIn. Dark only. Photographs must be professionally shot. The owner's last word on tone: "Make sure it has a good human soul."
+
+## Direction
+
+One idea: a front page with unequal weight. The current job is the lead story at two thirds width. Papers and patents run down the side column, so both start on the second screen. Everything else is a smaller story. The owner's handwritten signature carries the name, and the owner's own sentences and photographs carry the warmth.
+
+No slogans, numbered eyebrows, card trios, badges, glow, decorative rules, "01 / 02" labels or uppercase mono labels.
+
+Human soul, concretely:
+
+- The signature is drawn on, like signing the page.
+- The owner's first-person lines stay in first person and stay in the owner's words.
+- Every section is carried by a real photograph, the owner's own words, or a checkable fact. A heading plus two sentences on a flat panel is not a section.
+- Life outside work gets a real section with real photographs, not a footnote.
+
+## Tokens
+
+The colour values live in [src/index.css](../src/index.css). `--ground` is repeated in `index.html` (`theme-color`) and `public/site.webmanifest`, so change all three together.
+
+| Token | Use |
+|---|---|
+| `--ground` | page background |
+| `--raised` | photo frames, the contact band |
+| `--text` | body and headings |
+| `--muted` | dates, captions, authors |
+| `--accent` | links, focus ring, the buttons |
+| `--line` | hairlines between entries |
+
+Anton 400 is for `h2` section titles only. Public Sans 400, 500 and 600 is for everything else. Both load from Google Fonts with `display=swap` in `index.html`.
+
+Body text is 17px on desktop and 16px on phones, with line-height 1.6. Long text is left-aligned, at most 68ch. Use sentence case everywhere. The page wrap has a 1240px max width and `clamp(20px, 5vw, 56px)` side padding.
+
+The page is dark for everyone, with no `prefers-color-scheme` switch.
+
+Every text and background pair has a contrast of at least 4.5:1, including text over a photograph. Every link, button and `summary` gets `outline: 3px solid var(--accent); outline-offset: 4px` on focus. Touch targets are at least 44px tall on phones.
+
+## Motion score
+
+Each section moves one way. There is one showpiece. Links and buttons have no entrance.
+
+| Where | Motion | Values |
+|---|---|---|
+| About (the showpiece) | signature is revealed left to right, once, on load | `clip-path: inset(0 100% 0 0)` to `inset(0)`, 900ms, `cubic-bezier(.22, 1, .36, 1)`, 150ms delay |
+| Experience | the event photo settles inside its frame | image `scale(1.06)` to `scale(1)`, 700ms, frame `overflow: hidden` |
+| Papers & patents | each row's top hairline grows from the left | `scaleX(0)` to `scaleX(1)`, `transform-origin: left`, 500ms, 60ms stagger by row index |
+| Ventures | each screenshot drifts inside its frame as the page scrolls | `animation-timeline: view()`, `translateY(-3%)` to `translateY(3%)`, image 106% tall, inside `@supports`, static otherwise |
+| Outside | the wide photograph opens from a slightly inset crop | `clip-path: inset(6%)` to `inset(0)`, 800ms |
+| Earlier roles, Contact, Footer | none | |
+| Links | underline colour changes to `--accent` on hover | 150ms |
+| Buttons | `scale(.98)` on press | 100ms |
+
+Use ease-out only, with no overshoot or bounce. A photo may move inside its own frame; nothing slides against neighbouring text. With no script or with reduced motion, everything is visible and still. [src/CONTEXT.md](../src/CONTEXT.md) says how the code switches this on.
+
+## Photographs
+
+Sharpness rule: drawn CSS width times device pixel ratio, divided by source pixel width, is 1.3 or less (ratio 2 at 1440 wide, ratio 3 at 390 wide). Size slots to the source, not the other way round.
+
+In-flow heights use `svh` or `aspect-ratio`, never `dvh`. No text crosses a photo edge: text is either fully inside a photo with a measured 4.5:1 scrim, or fully clear of it.
+
+| Slot | Rule |
+|---|---|
+| About portrait | four widths with `srcset` and `sizes`, quality 82 |
+| Self event | drawn at most 440 CSS px wide |
+| Venture screenshots | drawn at most 780 CSS px wide at ratio 2, at most 390 at ratio 3 |
+| Outside | a tall decks photo and a wide room photo, each with `srcset` |
+
+Files, pixel sizes and originals are in [photo-sources.md](photo-sources.md).
