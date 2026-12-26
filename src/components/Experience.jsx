@@ -31,7 +31,7 @@ const Experience = () => {
               </Role>
             </div>
             <figure className={styles.photo} ref={photo}>
-              <img src="/assets/HabeebImage.webp" alt="Habeeb Hooshmand at an event in front of a Self backdrop" width="1136" height="1667" loading="lazy" />
+              <img src="/assets/HabeebImage-880.webp" alt="Habeeb Hooshmand at an event in front of a Self backdrop" width="880" height="1292" loading="lazy" />
             </figure>
           </div>
         </div>

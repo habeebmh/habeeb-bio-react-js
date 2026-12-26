@@ -26,6 +26,21 @@ test('links the profile page and site to one person with both name variants', ()
   expect(person.sameAs).toContain('https://nightmethodagency.com/habeeb');
 });
 
+test('pins the social image, job title, employer and profile links', () => {
+  const data = JSON.parse(page.querySelector('script[type="application/ld+json"]').textContent);
+  const person = data['@graph'].find(item => item['@type'] === 'Person');
+  expect(page.querySelector('meta[property="og:image"]').content).toBe('https://habeeb.bio/assets/HabeebPortrait.webp');
+  expect(person.jobTitle).toBe('Staff Software Engineer');
+  expect(person.worksFor.name).toBe('Self');
+  expect(person.sameAs).toEqual([
+    'https://www.linkedin.com/in/habeebhooshmand/',
+    'https://github.com/habeebmh',
+    'https://www.instagram.com/iamhabeebh/',
+    'https://scholar.google.com/citations?user=iP66x48AAAAJ&hl=en',
+    'https://nightmethodagency.com/habeeb',
+  ]);
+});
+
 test('publishes the canonical homepage in a discoverable XML sitemap', () => {
   const robots = readFileSync('public/robots.txt', 'utf8');
   expect(robots).toContain('Sitemap: https://habeeb.bio/sitemap.xml');

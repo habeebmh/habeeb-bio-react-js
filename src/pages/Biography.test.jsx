@@ -28,7 +28,7 @@ test('every local navigation link resolves to a section on the page', () => {
   expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
 });
 
-test('renders the biography through the application router and theme', () => {
+test('the app root renders the name heading and the current employer', () => {
   render(<App />);
   expect(screen.getByRole('heading', { level: 1, name: /^Habeeb\s*Hooshmand\.$/ })).toBeInTheDocument();
   expect(screen.getByRole('heading', { level: 3, name: 'Self' })).toBeInTheDocument();

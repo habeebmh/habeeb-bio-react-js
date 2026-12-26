@@ -294,7 +294,7 @@ describe('Experience, Earlier roles and Ventures', () => {
   test('shows the Self event photo and the two linked site screenshots', () => {
     render(<Biography />);
     const photo = screen.getByAltText('Habeeb Hooshmand at an event in front of a Self backdrop');
-    expect(photo).toHaveAttribute('src', '/assets/HabeebImage.webp');
+    expect(photo).toHaveAttribute('src', '/assets/HabeebImage-880.webp');
     expect(photo.closest('figure')).not.toBeNull();
     expect(screen.getByRole('heading', { level: 3, name: 'Self' }).closest('article')).toContainElement(photo);
     for (const [alt, src, href] of [
@@ -395,8 +395,12 @@ describe('Outside engineering', () => {
 describe('Photographs', () => {
   test('shows no signature, logo mark or nightlife image', () => {
     render(<Biography />);
+    const banned = /sign|habeeb-logo|outside-/;
     for (const image of document.querySelectorAll('img')) {
-      expect(image.getAttribute('src')).not.toMatch(/sign|habeeb-logo|outside-/);
+      expect(image.getAttribute('src')).not.toMatch(banned);
+    }
+    for (const element of document.querySelectorAll('img[srcset], source[srcset]')) {
+      expect(element.getAttribute('srcset')).not.toMatch(banned);
     }
   });
 

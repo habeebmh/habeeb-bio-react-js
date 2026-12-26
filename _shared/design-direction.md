@@ -4,14 +4,14 @@ The owner approved this on 2026-12-26. The reader is a hiring or engineering pee
 
 ## Direction
 
-One idea: a front page with unequal weight. The current job is the lead story at two thirds width. Papers and patents run down the side column, so both start on the second screen. From 1024px the grid areas are `"lead side" / "earlier side" / "ventures ventures"`, so the Ventures section spans both columns. Everything else is a smaller story. The name, set large in Anton, carries the first screen. The owner's own sentences and photographs carry the warmth.
+One idea: a front page with unequal weight. The current job is the lead story at two thirds width. Papers and patents run down the side column, so on desktop both start on the second screen. From 1024px the grid areas are `"lead side" / "earlier side" / "ventures ventures"`, so the Ventures section spans both columns. Everything else is a smaller story. The name, set large in Anton, carries the first screen. The owner's own sentences and photographs carry the warmth.
 
 No slogans, numbered eyebrows, card trios, badges, glow, decorative rules, "01 / 02" labels or uppercase mono labels.
 
 Human soul, concretely:
 
 - The owner's first-person lines stay in first person and stay in the owner's words.
-- Every section is carried by a real photograph, the owner's own words, or a checkable fact. A heading plus two sentences on a flat panel is not a section.
+- Sections are carried by real material: a photograph, the owner's own words or a real number. Outside engineering is text only on purpose, because of the owner's [photograph rule](#photographs).
 - Life outside work gets a real section in the owner's own words, not a footnote.
 
 ## Tokens
@@ -33,7 +33,7 @@ Body text is 17px on desktop and 16px on phones, with line-height 1.6. Long text
 
 The page is dark for everyone, with no `prefers-color-scheme` switch.
 
-Every text and background pair has a contrast of at least 4.5:1, including text over a photograph. Every link, button and `summary` gets `outline: 3px solid var(--accent); outline-offset: 4px` on focus. Touch targets are at least 44px tall on phones.
+Every text and background pair has a contrast of at least 4.5:1, including text over a photograph. Every link, button and `summary` gets `outline: 3px solid var(--accent); outline-offset: 4px` on focus. Touch targets are at least 44px tall on phones, except links inside a line of text (the WCAG 2.5.8 inline exception).
 
 ## Motion score
 

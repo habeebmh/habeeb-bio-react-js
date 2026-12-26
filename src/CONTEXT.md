@@ -24,7 +24,7 @@ The `contact` section is inline in `pages/Biography.jsx`. Each section's styles 
 
 Facts live in the JSX. `content.contract.test.jsx` pins names, dates, roles, bullets and links, so change both together. Paper abstracts are not pinned: the test compares them with the `papers` array itself. `pages/Biography.test.jsx` also checks names and links.
 
-The job title, employer, city and profile links also appear in the head metadata of `../index.html`, and no test checks the job title text there. A job title change touches `About.jsx`, `Experience.jsx`, `../index.html` and the contract test.
+The job title, employer, city and profile links also appear in the head metadata of `../index.html`. `seo.test.js` pins the JSON-LD job title, employer name and profile links. No test checks the job title in the description tags or the JSON-LD `description`. A job title change touches `About.jsx`, `Experience.jsx`, `../index.html`, `seo.test.js` and the contract test.
 
 ## Motion
 
