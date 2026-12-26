@@ -8,6 +8,7 @@ const Navigation = () => (
     <div className={styles.items}>
       <a href="/#experience">Experience</a>
       <a href="/#research">Research</a>
+      <a href="/#outside">Outside</a>
       <a href="/#contact">Contact</a>
     </div>
   </nav>

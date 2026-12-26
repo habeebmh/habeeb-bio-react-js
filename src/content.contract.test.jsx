@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, test } from 'vitest';
 import Biography from './pages/Biography';
@@ -45,7 +46,13 @@ describe('Navigation', () => {
     expect(screen.getAllByRole('link')[0]).toHaveAttribute('href', '#main');
   });
 
-  test.todo('Task 5: links Outside to /#outside');
+  test('links Outside to /#outside, between Research and Contact', () => {
+    render(<Biography />);
+    const nav = screen.getByRole('navigation', { name: 'Main navigation' });
+    expect(within(nav).getByRole('link', { name: 'Outside' })).toHaveAttribute('href', '/#outside');
+    expect(within(nav).getAllByRole('link').map(link => link.textContent))
+      .toEqual(['', 'Experience', 'Research', 'Outside', 'Contact']);
+  });
 });
 
 describe('About', () => {
@@ -180,7 +187,8 @@ describe('Experience, Earlier roles and Ventures', () => {
     expectLink('Dr. James Caverlee', 'https://people.engr.tamu.edu/caverlee/index.html');
     expectLink('Logic Mosaic', 'https://logicmosaic.app');
     expectLink('DFOA', 'https://www.dfoa.com/');
-    expectLink('RefClock Timer', 'https://apps.apple.com/us/app/refclock-timer/id6476637373');
+    const [refClock] = linksTo('https://apps.apple.com/us/app/refclock-timer/id6476637373', document.getElementById('ventures'));
+    expect(refClock).toHaveTextContent('RefClock Timer');
     expectLink('View the collection', 'https://famousindallas.com');
     expectLink('self inc logo', 'https://self.inc');
     expectLink('hooshmand enterprises logo', 'https://hooshmandenterprises.com');
@@ -351,7 +359,47 @@ describe('Papers and patents', () => {
 });
 
 describe('Outside engineering', () => {
-  test.todo('Task 5: shows the Outside engineering heading, lines, links and photographs');
+  test('sits between Ventures and Contact, outside the two-column grid', () => {
+    render(<Biography />);
+    const section = document.getElementById('outside');
+    const heading = within(section).getByRole('heading', { level: 2, name: 'Outside engineering' });
+    expect(section).toHaveAttribute('aria-labelledby', heading.id);
+    expect(section.parentElement).not.toContainElement(document.getElementById('ventures'));
+    expect(document.getElementById('ventures').compareDocumentPosition(section)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(section.compareDocumentPosition(document.getElementById('contact'))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
+  test('keeps his lines and links', () => {
+    render(<Biography />);
+    const section = document.getElementById('outside');
+    for (const text of [
+      'A little bit of everything.',
+      'House DJ & producer.',
+      'Soccer referee in the NCAA, MASL & lower division pro leagues.',
+    ]) expectText(text, section);
+    for (const [name, href] of [
+      ['Behind the decks', 'https://nightmethodagency.com/habeeb'],
+      ['Discover my music', 'https://nightmethodagency.com/habeeb'],
+      ['RefClock Timer', 'https://apps.apple.com/us/app/refclock-timer/id6476637373'],
+    ]) {
+      const link = within(section).getByRole('link', { name });
+      expect(link).toHaveAttribute('href', href);
+      expectExternal(link);
+    }
+  });
+
+  test.each([
+    ['Habeeb smiling at the decks during a set', 'outside-decks', [540, 1066], '1066', '1600', '(min-width: 1024px) 360px, 320px'],
+    ['A full venue seen from the balcony, with the Habeeb signature on the stage screen', 'outside-room', [800, 1280, 1920, 2560], '2560', '1440', '(min-width: 1296px) 1240px, 100vw'],
+  ])('shows the photograph "%s" from derivatives that exist', (alt, name, widths, width, height, sizes) => {
+    render(<Biography />);
+    const photo = within(document.getElementById('outside')).getByAltText(alt);
+    for (const [attribute, value] of [['width', width], ['height', height], ['sizes', sizes], ['loading', 'lazy'], ['decoding', 'async']]) {
+      expect(photo).toHaveAttribute(attribute, value);
+    }
+    expect(photo.getAttribute('srcset')).toBe(widths.map(w => `/assets/${name}-${w}.webp ${w}w`).join(', '));
+    for (const w of widths) expect(existsSync(`public/assets/${name}-${w}.webp`), `${name}-${w}`).toBe(true);
+  });
 });
 
 describe('Contact and footer', () => {

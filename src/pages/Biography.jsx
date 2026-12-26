@@ -1,6 +1,7 @@
 import Experience from '../components/Experience';
 import EarlierRoles from '../components/EarlierRoles';
 import Ventures from '../components/Ventures';
+import Outside from '../components/Outside';
 import About from '../components/About';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
@@ -22,6 +23,7 @@ const Biography = () => (
         <EarlierRoles />
         <Ventures />
       </div>
+      <div className="wrap"><Outside /></div>
       <section className={styles.contact} id="contact" aria-labelledby="contact-heading">
         <div className="wrap">
           <h2 className={styles.heading} id="contact-heading">Let’s talk.</h2>
