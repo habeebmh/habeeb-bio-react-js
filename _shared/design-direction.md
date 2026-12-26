@@ -4,7 +4,7 @@ The owner approved this on 2026-12-26. The reader is a hiring or engineering pee
 
 ## Direction
 
-One idea: a front page with unequal weight. The current job is the lead story at two thirds width. Papers and patents run down the side column, so both start on the second screen. Everything else is a smaller story. The owner's handwritten signature carries the name, and the owner's own sentences and photographs carry the warmth.
+One idea: a front page with unequal weight. The current job is the lead story at two thirds width. Papers and patents run down the side column, so both start on the second screen. From 1024px the grid areas are `"lead side" / "earlier side" / "ventures ventures"`, so the Ventures section spans both columns. Everything else is a smaller story. The owner's handwritten signature carries the name, and the owner's own sentences and photographs carry the warmth.
 
 No slogans, numbered eyebrows, card trios, badges, glow, decorative rules, "01 / 02" labels or uppercase mono labels.
 
@@ -45,13 +45,13 @@ Each section moves one way. There is one showpiece. Links and buttons have no en
 | About (the showpiece) | signature is revealed left to right, once, on load | `clip-path: inset(0 100% 0 0)` to `inset(0)`, 900ms, `cubic-bezier(.22, 1, .36, 1)`, 150ms delay |
 | Experience | the event photo settles inside its frame | image `scale(1.06)` to `scale(1)`, 700ms, frame `overflow: hidden` |
 | Papers & patents | each row's top hairline grows from the left | `scaleX(0)` to `scaleX(1)`, `transform-origin: left`, 500ms, 60ms stagger by row index |
-| Ventures | each screenshot drifts inside its frame as the page scrolls | `animation-timeline: view()`, `translateY(-3%)` to `translateY(3%)`, image 106% tall, inside `@supports`, static otherwise |
+| Ventures | each screenshot is revealed as the page scrolls; the image is drawn at its frame size with nothing cropped | `clip-path: inset(0 0 14% 0)` to `inset(0)`, `animation-timeline: view()`, `animation-range: entry 0% cover 30%`, linear, inside `@supports` and under `html.motion-ok` |
 | Outside | the wide photograph opens from a slightly inset crop | `clip-path: inset(6%)` to `inset(0)`, 800ms |
 | Earlier roles, Contact, Footer | none | |
 | Links | underline colour changes to `--accent` on hover | 150ms |
 | Buttons | `scale(.98)` on press | 100ms |
 
-Use ease-out only, with no overshoot or bounce. A photo may move inside its own frame; nothing slides against neighbouring text. With no script or with reduced motion, everything is visible and still. [src/CONTEXT.md](../src/CONTEXT.md) says how the code switches this on.
+Entrances ease out, and the one scroll-linked motion is linear. No overshoot or bounce. A photo may move inside its own frame; nothing slides against neighbouring text. [src/CONTEXT.md](../src/CONTEXT.md) holds the reduced-motion rule and how the code switches motion on.
 
 ## Photographs
 

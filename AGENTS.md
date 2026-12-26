@@ -1,12 +1,12 @@
 # habeeb.bio: map of the one-page biography site
 
-A Vite and React site for Habeeb Hooshmand, served by Firebase Hosting at [habeeb.bio](https://habeeb.bio/). One page leaves this repo.
+This repo produces Habeeb Hooshmand's single-page site: Vite and React, built to `build/` and served by Firebase Hosting at [habeeb.bio](https://habeeb.bio/).
 
 ## Where things live
 
 | Path | What it holds |
 |---|---|
-| `src/components/` | one page section per component; [src/CONTEXT.md](src/CONTEXT.md) lists them |
+| `src/components/` | one file per page section, plus `Entry` (shared entry layout), `Navigation` and `Footer`; [src/CONTEXT.md](src/CONTEXT.md) lists them |
 | `src/pages/Biography.jsx` | section order on the page |
 | `public/assets/` | photographs, logos and the signature |
 | `_shared/` | factory: design direction and photo sources |

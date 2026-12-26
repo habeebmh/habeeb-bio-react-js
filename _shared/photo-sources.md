@@ -4,25 +4,25 @@
 
 | File in `public/assets/` | Pixel size | Original |
 |---|---|---|
-| `portrait-800.webp` | 800x1200 | Dropbox `/Media Photos/A7402572-Edit-2-1.jpg` |
-| `portrait-1200.webp` | 1200x1800 | Dropbox `/Media Photos/A7402572-Edit-2-1.jpg` |
-| `portrait-1600.webp` | 1600x2400 | Dropbox `/Media Photos/A7402572-Edit-2-1.jpg` |
-| `portrait-2400.webp` | 2400x3600 | Dropbox `/Media Photos/A7402572-Edit-2-1.jpg` |
+| `portrait-800.webp` | 800x1200 | Dropbox `/Media Photos/A7402572-Edit-2-1.jpg`, 3265x4898 |
+| `portrait-1200.webp` | 1200x1800 | Dropbox `/Media Photos/A7402572-Edit-2-1.jpg`, 3265x4898 |
+| `portrait-1600.webp` | 1600x2400 | Dropbox `/Media Photos/A7402572-Edit-2-1.jpg`, 3265x4898 |
+| `portrait-2400.webp` | 2400x3600 | Dropbox `/Media Photos/A7402572-Edit-2-1.jpg`, 3265x4898 |
 | `outside-room-800.webp` | 800x451 | Dropbox `/Media Photos/_CSS0172.jpg` |
 | `outside-room-1280.webp` | 1280x721 | Dropbox `/Media Photos/_CSS0172.jpg` |
 | `outside-room-1920.webp` | 1920x1081 | Dropbox `/Media Photos/_CSS0172.jpg` |
 | `outside-room-2560.webp` | 2560x1441 | Dropbox `/Media Photos/_CSS0172.jpg` |
 | `outside-decks-540.webp` | 540x811 | Dropbox `/DJ Photos`, Habeeb GLS set, `habeebgls-31` |
 | `outside-decks-1066.webp` | 1066x1600 | Dropbox `/DJ Photos`, Habeeb GLS set, `habeebgls-31` |
-| `HabeebImage.webp` | 1136x1667 | in repo history |
-| `HabeebPortrait.webp` (social and search metadata in `index.html`) | 1000x1501 | in repo history |
-| `habeeb-sign-white.png` | 1500x1500 | in repo history |
-| `logic-mosaic-preview.jpg` | 1200x900 | in repo history |
-| `refreport-preview.jpg` | 1200x900 | in repo history |
-| `SelfLogo.webp` | 68x30 | in repo history |
-| `CapitalOneLogo.webp` | 128x128 | in repo history |
-| `HooshmandEnterprisesLogo.webp` | 128x128 | in repo history |
-| `FamousInDallasLogo.webp` | 128x128 | in repo history |
+| `HabeebImage.webp` | 1136x1667 | not recorded |
+| `HabeebPortrait.webp` (social and search metadata in `index.html`) | 1000x1501 | not recorded |
+| `habeeb-sign-white.png` | 1500x1500 | not recorded |
+| `logic-mosaic-preview.jpg` | 1200x900 | not recorded |
+| `refreport-preview.jpg` | 1200x900 | not recorded |
+| `SelfLogo.webp` | 68x30 | not recorded |
+| `CapitalOneLogo.webp` | 128x128 | not recorded |
+| `HooshmandEnterprisesLogo.webp` | 128x128 | not recorded |
+| `FamousInDallasLogo.webp` | 128x128 | not recorded |
 
 ## Held
 
