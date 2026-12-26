@@ -337,6 +337,17 @@ describe('Papers and patents', () => {
     expect(scholar).toHaveTextContent('View all papers & patents on Google Scholar');
     expectExternal(scholar);
   });
+
+  test('lists the five records in order with the owner bold in each author list', () => {
+    render(<Biography />);
+    const rows = within(within(document.getElementById('research')).getByRole('list')).getAllByRole('listitem');
+    expect(rows).toHaveLength(records.length);
+    rows.forEach((row, index) => {
+      expect(within(row).getByRole('link', { name: records[index][1] })).toBeInTheDocument();
+      expect([...row.querySelectorAll('strong')].some(name => name.textContent.includes('Hooshmand'))).toBe(true);
+      expect(row.style.getPropertyValue('--i')).toBe(String(index));
+    });
+  });
 });
 
 describe('Outside engineering', () => {

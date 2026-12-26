@@ -46,6 +46,19 @@ test('readers can expand and collapse publication abstracts', async () => {
   expect(details).not.toHaveAttribute('open');
 });
 
+test('every abstract is a native disclosure reached with Tab in reading order', async () => {
+  const user = userEvent.setup();
+  render(<Biography />);
+  const summaries = screen.getAllByText('Read abstract');
+  for (const summary of summaries) {
+    for (let presses = 0; presses < 200 && document.activeElement !== summary; presses++) await user.tab();
+    expect(summary).toHaveFocus();
+    expect(summary.tagName).toBe('SUMMARY');
+    expect(summary.parentElement.tagName).toBe('DETAILS');
+    expect(summary.parentElement.firstElementChild).toBe(summary);
+  }
+});
+
 test('keeps Self first and links the Famous in Dallas collection from its body', () => {
   render(<Biography />);
   expect(screen.getAllByRole('heading', { level: 3 })[0]).toHaveTextContent('Self');
