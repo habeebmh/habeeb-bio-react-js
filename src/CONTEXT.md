@@ -8,10 +8,10 @@ One job: render the page. Order is set in `pages/Biography.jsx`.
 |---|---|---|
 | `Navigation.jsx` | none (links to the ids below) | name as a text link to the top, and section links |
 | `About.jsx` | `about` | portrait, name as the display heading, role line, intro sentence, education line, `Get in touch` button, four profile links, four facet lines |
-| `Experience.jsx` | `experience` | the current employer |
+| `Experience.jsx` | `experience` | the current employer, text and logo only |
 | `PapersPatents.jsx` | `research` (the wrapper is in `pages/Biography.jsx`) | patent and paper records |
 | `EarlierRoles.jsx` | `earlier` | earlier employers |
-| `Ventures.jsx` | `ventures` | side ventures and site screenshots |
+| `Ventures.jsx` | `ventures` | side ventures, text and logos only |
 | `Outside.jsx` | `outside` | lead line and a list of the DJ and referee pursuits, no photographs |
 | `Footer.jsx` | none | copyright and back to top |
 | `Entry.jsx` | none | shared organisation and role layout |
@@ -30,4 +30,4 @@ The job title, employer, city and profile links also appear in the head metadata
 
 An inline script in `../index.html` adds `motion-ok` to `<html>` only when reduced motion is not requested. Without that class every element is in its end state, visible and still.
 `hooks/useInView.js` sets `data-seen="true"` once on an element that scrolls into view, which releases its entrance state.
-The name reveal in `About` (on load) and the venture screenshots (on scroll) are CSS only and do not use the hook.
+Only the papers list in `PapersPatents` uses the hook. The name reveal in `About` (on load) is CSS only.

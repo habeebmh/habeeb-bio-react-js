@@ -290,26 +290,6 @@ describe('Experience, Earlier roles and Ventures', () => {
     expectExternal(link);
     for (const other of screen.getAllByRole('link')) expect(other.getAttribute('href')).not.toContain('refereport.net');
   });
-
-  test('shows the Self event photo and the two linked site screenshots', () => {
-    render(<Biography />);
-    const photo = screen.getByAltText('Habeeb Hooshmand at an event in front of a Self backdrop');
-    expect(photo).toHaveAttribute('src', '/assets/HabeebImage-880.webp');
-    expect(photo.closest('figure')).not.toBeNull();
-    expect(screen.getByRole('heading', { level: 3, name: 'Self' }).closest('article')).toContainElement(photo);
-    for (const [alt, src, href] of [
-      ['Logic Mosaic website showing its geometric puzzle game and characters', '/assets/logic-mosaic-preview.jpg', 'https://logicmosaic.app'],
-      ['RefReport website showing digital match reporting for sports officials', '/assets/refreport-preview.jpg', 'https://refreport.net'],
-    ]) {
-      const image = screen.getByAltText(alt);
-      expect(image).toHaveAttribute('src', src);
-      expect(image).toHaveAttribute('loading', 'lazy');
-      expect(image).toHaveAttribute('width', '1200');
-      expect(image).toHaveAttribute('height', '900');
-      expect(image.closest('a')).toHaveAttribute('href', href);
-      expectExternal(image.closest('a'));
-    }
-  });
 });
 
 describe('Papers and patents', () => {
@@ -404,14 +384,22 @@ describe('Photographs', () => {
     }
   });
 
-  test('shows only the portrait, the organisation logos, the Self event photo and the two screenshots', () => {
+  test('shows only the portrait and the organisation logos', () => {
     render(<Biography />);
     const families = [...document.querySelectorAll('img')]
       .map(image => image.getAttribute('src').replace(/^\/assets\/|(-\d+)?\.\w+$/g, ''));
     expect([...new Set(families)].sort()).toEqual([
-      'CapitalOneLogo', 'FamousInDallasLogo', 'HabeebImage', 'HooshmandEnterprisesLogo',
-      'SelfLogo', 'logic-mosaic-preview', 'portrait', 'refreport-preview',
+      'CapitalOneLogo', 'FamousInDallasLogo', 'HooshmandEnterprisesLogo', 'SelfLogo', 'portrait',
     ]);
+  });
+
+  test('shows no event photograph or site screenshot', () => {
+    render(<Biography />);
+    for (const element of document.querySelectorAll('img, source')) {
+      for (const attribute of ['src', 'srcset']) {
+        expect(element.getAttribute(attribute) ?? '').not.toMatch(/HabeebImage|preview/);
+      }
+    }
   });
 });
 
