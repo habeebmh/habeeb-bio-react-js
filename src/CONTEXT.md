@@ -35,6 +35,6 @@ An inline script in `../index.html` adds `motion-ok` to `<html>` only when reduc
 | Hook in `hooks/` | What it does | Used by |
 |---|---|---|
 | `useInView.js` | sets `data-seen="true"` once on an element that scrolls into view, which releases its entrance state | the papers list in `PapersPatents`, the products list in `Ventures` |
-| `useActiveRow.js` | returns a list `ref` and the index of the row that last reached the middle of the screen, `null` before one has | `Story`, to light that row and pass its year to `StoryYear` |
+| `useActiveRow.js` | returns a list `ref` and the index of the row that last reached the middle of the screen (below 1024px, the line 25% down), `null` before one has | `Story`, to light that row and pass its year to `StoryYear` |
 
 The opening's load motion in `About` and the `details` open and close are CSS only.

@@ -38,18 +38,18 @@ Body text is 17px on desktop and 16px on phones, with line-height 1.6. Long text
 | timeline sentences | `clamp(20px, 2.2vw, 28px)` |
 | the year on each row | Public Sans 600, `--muted`, tabular numbers |
 | giant year, from 1024px | `clamp(7.5rem, 12vw, 11rem)`, never more than half the left column's width (`50cqi`) |
-| giant year, below 1024px | `4.5rem`, in a strip that sticks to the top of the story |
+| giant year, below 1024px | `4.5rem`, in a strip that sticks to the top of the story, except on screens under 500px tall |
 | product names | `clamp(28px, 4vw, 48px)`, Public Sans 600, the largest text below the opening after the giant year and the section titles |
 
 The timeline has no line, dot or icon.
 
 The page is dark for everyone, with no `prefers-color-scheme` switch.
 
-Every text and background pair has a contrast of at least 4.5:1, including text over a photograph. Every link, button and `summary` gets `outline: 3px solid var(--accent); outline-offset: 4px` on focus. Touch targets are at least 44px tall on phones, except links inside a line of text (the WCAG 2.5.8 inline exception).
+Every text and background pair has a contrast of at least 4.5:1, including text over a photograph. Every link, button and `summary` gets `outline: 3px solid var(--accent); outline-offset: 4px` on focus. Touch targets are at least 44px tall on phones, and paper title links are at every width, except links inside a line of text (the WCAG 2.5.8 inline exception).
 
 ## Motion score
 
-The big moment is the story. A giant year stays on screen while the sentences scroll past it. Its digits roll like an odometer from 2017 to 2026, and the sentence at the middle of the screen is lit while the others wait in `--muted`. Scrolling stays native.
+The big moment is the story. A giant year stays on screen while the sentences scroll past it. Its digits roll like an odometer from 2017 to 2026, and the sentence at the middle of the screen is lit while the others wait in `--muted`. Below 1024px the lit sentence is the one a quarter of the way down, just under the year strip. Scrolling stays native.
 
 | Where | Motion | Values |
 |---|---|---|
