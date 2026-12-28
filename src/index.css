@@ -30,3 +30,4 @@ details[open]::details-content { height: auto; transition-duration: 250ms; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   details::details-content { transition: none !important; }
 }
+@media print { .skipLink { display: none; } }
