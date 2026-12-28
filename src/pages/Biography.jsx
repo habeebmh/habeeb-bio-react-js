@@ -3,6 +3,7 @@ import EarlierRoles from '../components/EarlierRoles';
 import Ventures from '../components/Ventures';
 import Outside from '../components/Outside';
 import About from '../components/About';
+import Story from '../components/Story';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import PapersPatents from '../components/PapersPatents';
@@ -14,16 +15,17 @@ const Biography = () => (
     <header><Navigation /></header>
     <main id="main">
       <div className="wrap"><About /></div>
-      <div className={`wrap ${styles.columns}`}>
+      <div className="wrap">
+        <Story />
+        <Ventures />
         <Experience />
-        <section className={`${styles.section} ${styles.side}`} id="research" aria-labelledby="research-heading">
+        <EarlierRoles />
+        <section className={styles.section} id="research" aria-labelledby="research-heading">
           <h2 className={styles.heading} id="research-heading">Papers & patents</h2>
           <PapersPatents />
         </section>
-        <EarlierRoles />
-        <Ventures />
+        <Outside />
       </div>
-      <div className="wrap"><Outside /></div>
       <section className={styles.contact} id="contact" aria-labelledby="contact-heading">
         <div className="wrap">
           <h2 className={styles.heading} id="contact-heading">Let’s talk.</h2>

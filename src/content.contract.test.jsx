@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import { describe, expect, test } from 'vitest';
 import Biography from './pages/Biography';
 import { papers } from './components/PapersPatents';
+import { story } from './components/Story';
 
 const MAIL = 'mailto:habeeb@hooshmandenterprises.com';
 const profiles = [
@@ -53,35 +54,45 @@ describe('Navigation', () => {
   });
 });
 
+describe('Page order and story', () => {
+  test('orders the sections as a story', () => {
+    render(<Biography />);
+    expect([...document.querySelectorAll('main section[id]')].map(section => section.id))
+      .toEqual(['about', 'story', 'ventures', 'experience', 'earlier', 'research', 'outside', 'contact']);
+  });
+
+  test('tells the story in order, one year per line', () => {
+    render(<Biography />);
+    const section = document.getElementById('story');
+    expect(within(section).getByRole('heading', { level: 2, name: 'I do a lot of different things.' })).toBeInTheDocument();
+    const rows = within(within(section).getByRole('list')).getAllByRole('listitem');
+    expect(rows.map(row => row.querySelector('time').textContent))
+      .toEqual(['2017', '2018', '2019', '2020', '2021', '2022', '2024', '2026']);
+    expect(rows[0]).toHaveTextContent('I joined InfoLab at Texas A&M and studied how people misbehave on social media.');
+    expect(rows[6]).toHaveTextContent('I released RefClock, a watch timer for soccer referees. A month later I became a Staff Software Engineer.');
+    rows.forEach((row, index) => expect(row).toHaveTextContent(story[index].text));
+  });
+
+  test('shows the profile links once, in contact', () => {
+    render(<Biography />);
+    for (const [, href] of profiles) {
+      expect(linksTo(href)).toHaveLength(1);
+      expect(document.getElementById('contact')).toContainElement(linksTo(href)[0]);
+    }
+  });
+});
+
 describe('About', () => {
-  test('keeps the name, his sentence, the four lines and the profile links', () => {
+  test('keeps the name, his sentence and the portrait', () => {
     render(<Biography />);
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(screen.getByRole('heading', { level: 1, name: /^Habeeb\s*Hooshmand\.$/ })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Habeeb Hooshmand.');
-    for (const text of [
-      'I build software, bring people together through music, and stay close to the game. Different worlds. The same curiosity.',
-      'Texas A&M University / Class of 2019',
-      'Engineering',
-      'Entrepreneurship',
-      'Music',
-      'On the pitch',
-      'Soccer referee in the NCAA, MASL & lower division pro leagues.',
-    ]) expectText(text);
-    const about = document.getElementById('about');
-    expect(about).toHaveTextContent('Staff Software Engineer at Self');
-    expect(about).toHaveTextContent('Founder of Hooshmand Enterprises');
-    expect(about).toHaveTextContent('House DJ & producer.');
-    expect(about).toHaveTextContent('Behind the decks');
-    for (const href of ['https://www.self.inc', 'https://hooshmandenterprises.com', 'https://nightmethodagency.com/habeeb']) {
-      expect(linksTo(href, about).length, href).toBeGreaterThan(0);
+    expectText('I build software, bring people together through music, and stay close to the game. Different worlds. The same curiosity.');
+    const portrait = screen.getByAltText('Habeeb Hooshmand in a professional studio portrait');
+    for (const width of [800, 1200, 1600, 2400]) {
+      expect(portrait.getAttribute('srcset')).toContain(`/assets/portrait-${width}.webp ${width}w`);
     }
-    for (const [name, href] of profiles) {
-      const [link] = linksTo(href, about);
-      expect(link).toHaveTextContent(name);
-      expectExternal(link);
-    }
-    expect(screen.getByAltText('Habeeb Hooshmand in a professional studio portrait')).toBeInTheDocument();
   });
 
   test('shows the role line "Staff Software Engineer at Self · Dallas, Texas"', () => {
@@ -96,37 +107,13 @@ describe('About', () => {
     expect(buttons[0]).toHaveAttribute('href', MAIL);
     expect(buttons[0]).toHaveClass('button');
   });
-
-  test('captions the portrait "Habeeb Hooshmand · Dallas, Texas"', () => {
-    render(<Biography />);
-    const portrait = screen.getByAltText('Habeeb Hooshmand in a professional studio portrait');
-    expect(portrait.closest('figure').querySelector('figcaption')).toHaveTextContent('Habeeb Hooshmand · Dallas, Texas');
-    for (const width of [800, 1200, 1600, 2400]) {
-      expect(portrait.getAttribute('srcset')).toContain(`/assets/portrait-${width}.webp ${width}w`);
-    }
-  });
-
-  test('links the Engineering, Entrepreneurship, Music and On the pitch lines', () => {
-    render(<Biography />);
-    const about = document.getElementById('about');
-    for (const [name, href] of [
-      ['Engineering', '#experience'],
-      ['Entrepreneurship', 'https://hooshmandenterprises.com'],
-      ['Music', 'https://nightmethodagency.com/habeeb'],
-      ['On the pitch', 'https://apps.apple.com/us/app/refclock-timer/id6476637373'],
-    ]) {
-      const link = within(about).getByRole('link', { name });
-      expect(link).toHaveAttribute('href', href);
-      if (href.startsWith('https:')) expectExternal(link);
-    }
-  });
 });
 
 describe('Experience, Earlier roles and Ventures', () => {
   test('keeps every organisation, role, date and line', () => {
     render(<Biography />);
     expect(screen.getByRole('heading', { level: 2, name: 'Experience' })).toBeInTheDocument();
-    expect(screen.getAllByRole('heading', { level: 3 })[0]).toHaveTextContent('Self');
+    expect(within(document.getElementById('experience')).getAllByRole('heading', { level: 3 })[0]).toHaveTextContent('Self');
     for (const name of ['Self', 'Capital One', 'Texas A&M University (InfoLab)', 'Hooshmand Enterprises', 'Famous in Dallas']) {
       expect(screen.getByRole('heading', { level: 3, name })).toBeInTheDocument();
     }
@@ -217,11 +204,11 @@ describe('Experience, Earlier roles and Ventures', () => {
     }
   });
 
-  test('orders the h3s Self, Capital One, Texas A&M, Hooshmand Enterprises, Famous in Dallas', () => {
+  test('orders the h3s Hooshmand Enterprises, Famous in Dallas, Self, Capital One, Texas A&M', () => {
     render(<Biography />);
     const organisations = screen.getAllByRole('heading', { level: 3 }).filter(heading => !heading.closest('#research'));
     expect(organisations.map(heading => heading.textContent)).toEqual([
-      'Self', 'Capital One', 'Texas A&M University (InfoLab)', 'Hooshmand Enterprises', 'Famous in Dallas',
+      'Hooshmand Enterprises', 'Famous in Dallas', 'Self', 'Capital One', 'Texas A&M University (InfoLab)',
     ]);
   });
 
@@ -336,13 +323,12 @@ describe('Papers and patents', () => {
 });
 
 describe('Outside engineering', () => {
-  test('sits between Ventures and Contact, outside the two-column grid', () => {
+  test('sits between Papers & patents and Contact', () => {
     render(<Biography />);
     const section = document.getElementById('outside');
     const heading = within(section).getByRole('heading', { level: 2, name: 'Outside engineering' });
     expect(section).toHaveAttribute('aria-labelledby', heading.id);
-    expect(section.parentElement).not.toContainElement(document.getElementById('ventures'));
-    expect(document.getElementById('ventures').compareDocumentPosition(section)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(document.getElementById('research').compareDocumentPosition(section)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(section.compareDocumentPosition(document.getElementById('contact'))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 

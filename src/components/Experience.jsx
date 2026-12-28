@@ -2,7 +2,7 @@ import Entry, { Role } from './Entry';
 import page from '../pages/Biography.module.css';
 
 const Experience = () => (
-  <section className={`${page.section} ${page.lead}`} id="experience" aria-labelledby="experience-heading">
+  <section className={page.section} id="experience" aria-labelledby="experience-heading">
     <h2 className={page.heading} id="experience-heading">Experience</h2>
     <Entry name="Self" dates="Feb 2022 — Present" logo={{ src: '/assets/SelfLogo.webp', alt: 'self inc logo', href: 'https://self.inc' }}>
       <Role title="Staff Software Engineer" dates="Mar 2024 to Present">

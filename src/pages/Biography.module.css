@@ -1,14 +1,8 @@
-.columns { display: grid; grid-template-columns: minmax(0, 1fr); }
 .section { padding-block: 56px; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
 .heading { margin: 0 0 32px; font-size: clamp(32px, 4vw, 48px); }
 .contact { padding-block: 72px; background: var(--raised); scroll-margin-top: 24px; }
 .profiles { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 24px; }
 .profiles a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (min-width: 1024px) {
-  .columns { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-areas: 'lead side' 'earlier side' 'ventures ventures'; grid-template-rows: auto 1fr auto; column-gap: clamp(40px, 5vw, 88px); align-items: start; }
-  .lead { grid-area: lead; }
-  .side { grid-area: side; }
-  .earlier { grid-area: earlier; }
-  .ventures { grid-area: ventures; }
   .section { padding-block: 72px; }
 }

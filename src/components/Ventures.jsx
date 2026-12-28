@@ -3,7 +3,7 @@ import page from '../pages/Biography.module.css';
 import styles from './Ventures.module.css';
 
 const Ventures = () => (
-  <section className={`${page.section} ${page.ventures}`} id="ventures" aria-labelledby="ventures-heading">
+  <section className={page.section} id="ventures" aria-labelledby="ventures-heading">
     <h2 className={page.heading} id="ventures-heading">Built on the side</h2>
     <div className={styles.entries}>
       <Entry name="Hooshmand Enterprises" dates="May 2022 — Present" logo={{ src: '/assets/HooshmandEnterprisesLogo.webp', alt: 'hooshmand enterprises logo', href: 'https://hooshmandenterprises.com' }}>

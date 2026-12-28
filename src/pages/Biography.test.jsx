@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { expect, test } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import Biography from './Biography';
@@ -61,7 +61,7 @@ test('every abstract is a native disclosure reached with Tab in reading order', 
 
 test('keeps Self first and links the Famous in Dallas collection from its body', () => {
   render(<Biography />);
-  expect(screen.getAllByRole('heading', { level: 3 })[0]).toHaveTextContent('Self');
+  expect(within(document.getElementById('experience')).getAllByRole('heading', { level: 3 })[0]).toHaveTextContent('Self');
   expect(screen.getByRole('link', { name: 'View the collection' })).toHaveAttribute('href', 'https://famousindallas.com');
   expect(screen.getByRole('heading', { name: 'Famous in Dallas' }).closest('a')).toBeNull();
 });

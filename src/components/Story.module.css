@@ -1,0 +1,11 @@
+.rows { display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; }
+.row { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 16px; align-items: baseline; }
+.year { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
+.text { margin: 0; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.4; text-wrap: pretty; }
+@media (max-width: 479px) {
+  .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+@media (min-width: 1024px) {
+  .story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: clamp(40px, 5vw, 88px); align-items: start; }
+  .story h2 { margin-bottom: 0; }
+}
