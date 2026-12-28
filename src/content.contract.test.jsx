@@ -138,7 +138,7 @@ describe('Experience, Earlier roles and Ventures', () => {
       'Aug 2019 — Feb 2022',
       'Software Engineer',
       'Jul 2020 to Feb 2022',
-      'Front end lead working in Shared Tech.',
+      'Front end engineer working in Shared Tech.',
       'Subject matter expert on Web Components (using Lit).',
       'Building AI driven solution for compliance advisors to easily consume trending FTC/FDIC data.',
       'Associate Software Engineer',
@@ -246,7 +246,7 @@ describe('Experience, Earlier roles and Ventures', () => {
     ]],
     ['Capital One', 'Aug 2019 — Feb 2022', [
       ['Software Engineer', 'Jul 2020 to Feb 2022', [
-        'Front end lead working in Shared Tech.',
+        'Front end engineer working in Shared Tech.',
         'Subject matter expert on Web Components (using Lit).',
         'Building AI driven solution for compliance advisors to easily consume trending FTC/FDIC data.',
       ]],

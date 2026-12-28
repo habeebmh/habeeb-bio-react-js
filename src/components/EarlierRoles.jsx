@@ -12,7 +12,7 @@ const EarlierRoles = () => (
           <summary className={styles.summary}>What I did at Capital One</summary>
           <Role title="Software Engineer" dates="Jul 2020 to Feb 2022">
             <ul>
-              <li>Front end lead working in Shared Tech.</li>
+              <li>Front end engineer working in Shared Tech.</li>
               <li>Subject matter expert on Web Components (using <a href="https://lit.dev" target="_blank" rel="noopener noreferrer">Lit</a>).</li>
               <li>Building AI driven solution for compliance advisors to easily consume trending FTC/FDIC data.</li>
             </ul>

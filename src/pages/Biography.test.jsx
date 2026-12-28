@@ -67,7 +67,7 @@ test('keeps Self first and links the Famous in Dallas collection from its body',
 });
 
 test.each([
-  ['What I did at Capital One', 'Associate Software Engineer, then Software Engineer', 'Front end lead working in Shared Tech.'],
+  ['What I did at Capital One', 'Associate Software Engineer, then Software Engineer', 'Front end engineer working in Shared Tech.'],
   ['What I did at InfoLab', 'Research Assistant', 'Researched user misbehavior on social media.'],
 ])('"%s" is reached with Tab and opens', async (label, titles, line) => {
   const user = userEvent.setup();
