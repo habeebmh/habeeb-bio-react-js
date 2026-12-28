@@ -1,4 +1,4 @@
-.about { --photo: min(100vw, 560px); position: relative; margin-inline: calc(50% - 50vw); padding-bottom: 56px; scroll-margin-top: 24px; }
+.about { --photo: min(100vw, 560px); margin-inline: calc(50% - 50vw); padding-bottom: 56px; scroll-margin-top: 24px; }
 .portrait { width: var(--photo); margin: 0 auto; overflow: clip; }
 .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
 .intro { max-width: var(--photo); margin-inline: auto; padding: 32px clamp(20px, 5vw, 56px) 0; }

@@ -12,5 +12,5 @@
   .products { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(40px, 5vw, 88px); }
 }
 @media print {
-  :global(html.motion-ok) .products:not([data-seen]) li { opacity: 1; transform: none; }
+  :global(html.motion-ok) .products:not([data-seen]) li { opacity: 1; transform: none; transition: none; }
 }

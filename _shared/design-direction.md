@@ -26,7 +26,7 @@ The colour values live in [src/index.css](../src/index.css). `--ground` is repea
 | `--raised` | logo tiles, the skip link, the contact band |
 | `--text` | body and headings |
 | `--muted` | dates, authors, the story's years and the sentences waiting to be read |
-| `--accent` | links, focus ring, the buttons |
+| `--accent` | links, focus ring, the buttons; product names and paper titles are `--text` at rest and accent on hover or focus |
 | `--line` | hairlines between entries |
 
 Anton 400 is for the `h1` name, the `h2` section titles and the giant story year only. The name is `clamp(3rem, 7.2vw, 6.5rem)` at line-height 0.95. Public Sans 400, 500 and 600 is for everything else. Both load from Google Fonts with `display=swap` in `index.html`.

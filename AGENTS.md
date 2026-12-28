@@ -6,7 +6,8 @@ This repo produces Habeeb Hooshmand's single-page site: Vite and React, built to
 
 | Path | What it holds |
 |---|---|
-| `src/components/` | one file per page section, plus `Entry` (shared entry layout), `Navigation` and `Footer`; [src/CONTEXT.md](src/CONTEXT.md) lists them |
+| `src/components/` | the page sections and their parts, such as `StoryYear` (the story's giant year) and `Entry` (shared entry layout), plus `Navigation` and `Footer`; [src/CONTEXT.md](src/CONTEXT.md) lists them |
+| `src/hooks/` | `useInView` (marks a list once it is seen) and `useActiveRow` (picks the lit story row) |
 | `src/pages/Biography.jsx` | section order on the page |
 | `public/assets/` | the portrait and organisation logos |
 | `_shared/` | factory: design direction and photo sources |

@@ -9,7 +9,6 @@
 .dates { margin: 0; color: var(--muted); font-size: 15px; white-space: nowrap; }
 .role { margin-top: 32px; }
 .roleTitle { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.4; }
-.role p:not(.dates) { max-width: 56ch; margin: 8px 0 0; }
 .role ul { margin: 8px 0 0; padding-left: 20px; }
 .role li { max-width: 56ch; margin-top: 6px; text-wrap: pretty; }
 .role li::marker { color: var(--muted); }

@@ -191,7 +191,8 @@ describe('Experience, Earlier roles and Ventures', () => {
   test('gives each product its own heading, link and line', () => {
     render(<Biography />);
     const section = document.getElementById('ventures');
-    expect(within(section).getByRole('heading', { level: 2, name: 'Things I’ve made' })).toBeInTheDocument();
+    const heading = within(section).getByRole('heading', { level: 2, name: 'Things I’ve made' });
+    expect(section).toHaveAttribute('aria-labelledby', heading.id);
     const items = within(within(section).getByRole('list')).getAllByRole('listitem');
     const products = [
       ['RefReport', 'https://refreport.net', 'Digital reporting for sports officials. Used by the Major Arena Soccer League.'],

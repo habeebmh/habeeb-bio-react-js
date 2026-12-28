@@ -16,3 +16,6 @@
   .paper { display: grid; grid-template-columns: 5rem 14rem minmax(0, 1fr); column-gap: 24px; align-items: baseline; }
   .paper::before { grid-column: 1 / -1; }
 }
+@media print {
+  :global(html.motion-ok) .list:not([data-seen]) .paper::before { transform: none; transition: none; }
+}
