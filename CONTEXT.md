@@ -40,9 +40,8 @@ Open the local URL printed by Vite (port 3000 by default).
 Work reaches production in this order:
 
 1. Push a branch.
-2. Open a pull request.
-3. Merge it to `main`.
-4. Run `yarn deploy` from a clean checkout of `main` that equals `origin/main`.
+2. Merge it to `main`.
+3. Run `yarn deploy` from a clean checkout of `main` that equals `origin/main`.
 
 Never deploy from a branch or a worktree.
 
