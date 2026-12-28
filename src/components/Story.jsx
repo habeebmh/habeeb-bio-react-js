@@ -5,11 +5,11 @@ import styles from './Story.module.css';
 
 export const story = [
   { year: '2019', text: 'I started at Capital One, working on what happens after someone refinances a car loan.' },
-  { year: '2020', text: 'I moved up to front end lead and got my first two US patents.' },
+  { year: '2020', text: 'I moved up to Software Engineer and got my first two US patents.' },
   { year: '2021', text: 'I got a third patent, for working out how items on a web page relate to each other.' },
   { year: '2022', text: 'I joined Self as a Senior Software Engineer and founded Hooshmand Enterprises.' },
   { year: '2024', text: 'I became a Staff Software Engineer and released RefClock, my timer app for soccer referees.' },
-  { year: '2026', text: 'I lead the Customer Experience team at Self, and the Major Arena Soccer League uses RefReport, which I built.' },
+  { year: '2026', text: 'I became the front end lead at Self, and the Major Arena Soccer League uses RefReport, which I built.' },
 ];
 
 const Story = () => {

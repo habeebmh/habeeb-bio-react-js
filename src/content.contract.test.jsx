@@ -69,11 +69,11 @@ describe('Page order and story', () => {
       .toEqual(['2019', '2020', '2021', '2022', '2024', '2026']);
     expect(rows.map(row => row.querySelector('p').textContent)).toEqual([
       'I started at Capital One, working on what happens after someone refinances a car loan.',
-      'I moved up to front end lead and got my first two US patents.',
+      'I moved up to Software Engineer and got my first two US patents.',
       'I got a third patent, for working out how items on a web page relate to each other.',
       'I joined Self as a Senior Software Engineer and founded Hooshmand Enterprises.',
       'I became a Staff Software Engineer and released RefClock, my timer app for soccer referees.',
-      'I lead the Customer Experience team at Self, and the Major Arena Soccer League uses RefReport, which I built.',
+      'I became the front end lead at Self, and the Major Arena Soccer League uses RefReport, which I built.',
     ]);
   });
 
