@@ -206,8 +206,13 @@ describe('Experience, Earlier roles and Ventures', () => {
       expectExternal(link);
       expectText(line, items[index]);
     });
-    expectText('Founder, May 2022 — Present', section);
-    expectText('Investor, June 2026 — Present', section);
+    const [company, brand] = ['Hooshmand Enterprises', 'Famous in Dallas']
+      .map(name => screen.getByRole('heading', { level: 3, name }).closest('article'));
+    expect(company).toContainElement(within(section).getByRole('list'));
+    expectText('Founder, May 2022 — Present', company);
+    expectText('Investor, June 2026 — Present', brand);
+    expectText('Investor in an independent fashion brand based in Dallas, Texas.', brand);
+    expect(within(brand).getByRole('link', { name: 'View the collection' })).toBeInTheDocument();
   });
 
   test('orders the h3s Hooshmand Enterprises, Famous in Dallas, Self, Capital One, Texas A&M', () => {

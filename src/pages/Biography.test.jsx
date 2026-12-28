@@ -65,3 +65,21 @@ test('keeps Self first and links the Famous in Dallas collection from its body',
   expect(screen.getByRole('link', { name: 'View the collection' })).toHaveAttribute('href', 'https://famousindallas.com');
   expect(screen.getByRole('heading', { name: 'Famous in Dallas' }).closest('a')).toBeNull();
 });
+
+test.each([
+  ['What I did at Capital One', 'Associate Software Engineer, then Software Engineer', 'Front end lead working in Shared Tech.'],
+  ['What I did at InfoLab', 'Research Assistant', 'Researched user misbehavior on social media.'],
+])('"%s" is reached with Tab and opens', async (label, titles, line) => {
+  const user = userEvent.setup();
+  render(<Biography />);
+  const summary = screen.getByText(label);
+  const details = summary.closest('details');
+  expect(summary.tagName).toBe('SUMMARY');
+  expect(details).not.toHaveAttribute('open');
+  expect(details).toContainElement(screen.getByText(line));
+  expect(details.previousElementSibling).toHaveTextContent(titles);
+  for (let presses = 0; presses < 200 && document.activeElement !== summary; presses++) await user.tab();
+  expect(summary).toHaveFocus();
+  await user.click(summary);
+  expect(details).toHaveAttribute('open');
+});
