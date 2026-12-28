@@ -21,6 +21,7 @@
 @media (min-width: 1024px) {
   .about { display: grid; grid-template-columns: 46% minmax(0, 1fr); align-items: start; padding-bottom: 72px; }
   .portrait { grid-column: 1; grid-row: 1; width: 100%; margin: 0; }
-  .portrait img { height: min(100svh, 900px); aspect-ratio: auto; }
+  .portrait img { height: min(100svh - 96px, 900px); aspect-ratio: auto; }
+  .role { font-size: 22px; font-weight: 600; }
   .intro { grid-column: 2; grid-row: 1; align-self: center; max-width: none; margin: 0; padding: 0 max(clamp(20px, 5vw, 56px), calc(50vw - 564px)) 0 clamp(32px, 5vw, 72px); }
 }

@@ -18,12 +18,15 @@
 :global(html.motion-ok) .row { align-content: center; transition: color 300ms ease-out; }
 :global(html.motion-ok) .row[data-active="false"] { color: var(--muted); }
 @media (min-width: 1024px) {
-  :global(html.motion-ok) .aside { position: sticky; top: 24px; container-type: inline-size; }
+  :global(html.motion-ok) .aside { position: sticky; top: max(24px, calc(50svh - 14rem)); container-type: inline-size; }
   :global(html.motion-ok) .giant { margin-top: 32px; font-size: min(clamp(7.5rem, 12vw, 11rem), 50cqi); }
-  :global(html.motion-ok) .row { min-height: 38svh; }
+  :global(html.motion-ok) .row { min-height: 22svh; }
 }
 @media (width < 1024px) {
   :global(html.motion-ok) .aside { display: contents; }
   :global(html.motion-ok) .giant { position: sticky; top: 0; z-index: 1; margin-inline: calc(50% - 50vw); padding: 8px calc(50vw - 50%); background: var(--ground); font-size: 4.5rem; }
-  :global(html.motion-ok) .row { min-height: 28svh; }
+  :global(html.motion-ok) .row { min-height: 18svh; }
+}
+@media (width < 1024px) and (height < 500px) {
+  :global(html.motion-ok) .giant { position: static; }
 }

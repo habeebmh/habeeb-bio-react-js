@@ -67,6 +67,35 @@ describe('useActiveRow', () => {
     expect(observers[0].disconnect).toHaveBeenCalledTimes(1);
   });
 
+  const stubScreen = (matches) => {
+    const query = { matches, addEventListener: vi.fn(), removeEventListener: vi.fn() };
+    vi.stubGlobal('matchMedia', vi.fn(() => query));
+    return query;
+  };
+
+  it('reads a quarter of the way down below 1024px', () => {
+    stubScreen(false);
+    render(<Story />);
+    expect(window.matchMedia).toHaveBeenCalledWith('(min-width: 1024px)');
+    expect(observers[0].options).toEqual({ rootMargin: '-25% 0px -75% 0px' });
+  });
+
+  it('rebuilds the observer once when the screen crosses 1024px, and cleans up both', () => {
+    const query = stubScreen(false);
+    const { unmount } = render(<Story />);
+    const [event, change] = query.addEventListener.mock.calls[0];
+    expect(event).toBe('change');
+    query.matches = true;
+    act(() => change());
+    expect(observers).toHaveLength(2);
+    expect(observers[0].disconnect).toHaveBeenCalledTimes(1);
+    expect(observers[1].options).toEqual({ rootMargin: '-50% 0px -50% 0px' });
+    expect(observers[1].observe).toHaveBeenCalledTimes(8);
+    unmount();
+    expect(observers[1].disconnect).toHaveBeenCalledTimes(1);
+    expect(query.removeEventListener).toHaveBeenCalledWith('change', change);
+  });
+
   it('shows a complete list without IntersectionObserver', () => {
     vi.stubGlobal('IntersectionObserver', undefined);
     render(<Story />);
