@@ -9,10 +9,11 @@ const Experience = () => (
       <div className={styles.roles}>
         <Role title="Staff Software Engineer" dates="Mar 2024 to Present">
           <ul>
-            <li>Staff Engineer leading the Customer Experience team.</li>
+            <li>Lead of the Customer Experience team, the front end team that owns the Self app and website.</li>
+            <li>Building AI agents for security (2026).</li>
+            <li>Company AI Champion (2026).</li>
+            <li>Launch engineer on Self Cash (2025), a small cash advance in the Self app. More than 95,000 customers joined the waitlist before launch.</li>
             <li>Previously lead of the Marketplace team.</li>
-            <li>Owner of the Self App and Web experiences.</li>
-            <li>Company AI Champion.</li>
             <li>Responsible for cross-sell and up-sell initiatives and integrations with third-party vendors.</li>
             <li>Stack: React.js and React Native (front end); Python and Node.js (back end); Bitrise (builds); AWS; LaunchDarkly (experimentation); Contentful (CMS).</li>
           </ul>
@@ -20,8 +21,10 @@ const Experience = () => (
         <Role title="Senior Software Engineer" dates="Feb 2022 to Mar 2024">
           <ul>
             <li>Senior Front End Engineer on the Marketplace team.</li>
+            <li>The Marketplace matches Self customers with loans and other offers from outside financial companies.</li>
             <li>Leader of projects in the front end work-stream on the App and Website.</li>
             <li>Integrating with several third parties to bring offers to customers.</li>
+            <li>Brought RentTrack and LevelCredit, which Self acquired, into the Marketplace.</li>
           </ul>
         </Role>
       </div>

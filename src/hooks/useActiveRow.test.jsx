@@ -26,7 +26,7 @@ describe('useActiveRow', () => {
   it('leaves every row fully lit until one is reached', () => {
     render(<Story />);
     expect(observers[0].options).toEqual({ rootMargin: '-50% 0px -50% 0px' });
-    expect(states()).toEqual(Array(7).fill(null));
+    expect(states()).toEqual(Array(8).fill(null));
     expect(digits()).toBe('2019');
   });
 
@@ -55,8 +55,8 @@ describe('useActiveRow', () => {
   it('keeps the last row when none is in the middle', () => {
     render(<Story />);
     const rows = screen.getAllByRole('listitem');
-    act(() => observers[0].callback([{ isIntersecting: true, target: rows[6] }]));
-    act(() => observers[0].callback([{ isIntersecting: false, target: rows[6] }]));
+    act(() => observers[0].callback([{ isIntersecting: true, target: rows[7] }]));
+    act(() => observers[0].callback([{ isIntersecting: false, target: rows[7] }]));
     expect(digits()).toBe('2026');
   });
 
@@ -90,7 +90,7 @@ describe('useActiveRow', () => {
     expect(observers).toHaveLength(2);
     expect(observers[0].disconnect).toHaveBeenCalledTimes(1);
     expect(observers[1].options).toEqual({ rootMargin: '-50% 0px -50% 0px' });
-    expect(observers[1].observe).toHaveBeenCalledTimes(7);
+    expect(observers[1].observe).toHaveBeenCalledTimes(8);
     unmount();
     expect(observers[1].disconnect).toHaveBeenCalledTimes(1);
     expect(query.removeEventListener).toHaveBeenCalledWith('change', change);
@@ -99,6 +99,6 @@ describe('useActiveRow', () => {
   it('shows a complete list without IntersectionObserver', () => {
     vi.stubGlobal('IntersectionObserver', undefined);
     render(<Story />);
-    expect(states()).toEqual(Array(7).fill(null));
+    expect(states()).toEqual(Array(8).fill(null));
   });
 });

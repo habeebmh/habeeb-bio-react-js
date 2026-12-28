@@ -66,15 +66,16 @@ describe('Page order and story', () => {
     expect(within(section).getByRole('heading', { level: 2, name: 'I do a lot of different things.' })).toBeInTheDocument();
     const rows = within(within(section).getByRole('list')).getAllByRole('listitem');
     expect(rows.map(row => row.querySelector('time').textContent))
-      .toEqual(['2019', '2020', '2021', '2022', '2023', '2024', '2026']);
+      .toEqual(['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026']);
     expect(rows.map(row => row.querySelector('p').textContent)).toEqual([
       'I started at Capital One, working on what happens after someone refinances a car loan.',
       'I moved up to Software Engineer and got my first two US patents.',
       'I got a third patent, for working out how items on a web page relate to each other.',
-      'I joined Self as a Senior Software Engineer and founded Hooshmand Enterprises.',
+      'I joined Self as a Senior Software Engineer on the Marketplace team, and founded Hooshmand Enterprises.',
       'I launched RefReport, my reporting app for sports officials.',
       'I became a Staff Software Engineer, leading the Marketplace team, and released RefClock, my timer app for soccer referees.',
-      'I became the front end lead at Self.',
+      'I was a launch engineer on Self Cash, a cash advance in the Self app. More than 95,000 customers had joined the waitlist.',
+      'I became the front end lead at Self, running the Customer Experience team. I’m also the company AI Champion, and I’m building AI agents for security.',
     ]);
   });
 
@@ -126,17 +127,20 @@ describe('Experience, Earlier roles and Ventures', () => {
       'Feb 2022 — Present',
       'Staff Software Engineer',
       'Mar 2024 to Present',
-      'Staff Engineer leading the Customer Experience team.',
+      'Lead of the Customer Experience team, the front end team that owns the Self app and website.',
+      'Building AI agents for security (2026).',
+      'Company AI Champion (2026).',
+      'Launch engineer on Self Cash (2025), a small cash advance in the Self app. More than 95,000 customers joined the waitlist before launch.',
       'Previously lead of the Marketplace team.',
-      'Owner of the Self App and Web experiences.',
-      'Company AI Champion.',
       'Responsible for cross-sell and up-sell initiatives and integrations with third-party vendors.',
       'Stack: React.js and React Native (front end); Python and Node.js (back end); Bitrise (builds); AWS; LaunchDarkly (experimentation); Contentful (CMS).',
       'Senior Software Engineer',
       'Feb 2022 to Mar 2024',
       'Senior Front End Engineer on the Marketplace team.',
+      'The Marketplace matches Self customers with loans and other offers from outside financial companies.',
       'Leader of projects in the front end work-stream on the App and Website.',
       'Integrating with several third parties to bring offers to customers.',
+      'Brought RentTrack and LevelCredit, which Self acquired, into the Marketplace.',
       'Aug 2019 — Feb 2022',
       'Software Engineer',
       'Jul 2020 to Feb 2022',
@@ -234,17 +238,20 @@ describe('Experience, Earlier roles and Ventures', () => {
   test.each([
     ['Self', 'Feb 2022 — Present', [
       ['Staff Software Engineer', 'Mar 2024 to Present', [
-        'Staff Engineer leading the Customer Experience team.',
+        'Lead of the Customer Experience team, the front end team that owns the Self app and website.',
+        'Building AI agents for security (2026).',
+        'Company AI Champion (2026).',
+        'Launch engineer on Self Cash (2025), a small cash advance in the Self app. More than 95,000 customers joined the waitlist before launch.',
         'Previously lead of the Marketplace team.',
-        'Owner of the Self App and Web experiences.',
-        'Company AI Champion.',
         'Responsible for cross-sell and up-sell initiatives and integrations with third-party vendors.',
         'Stack: React.js and React Native (front end); Python and Node.js (back end); Bitrise (builds); AWS; LaunchDarkly (experimentation); Contentful (CMS).',
       ]],
       ['Senior Software Engineer', 'Feb 2022 to Mar 2024', [
         'Senior Front End Engineer on the Marketplace team.',
+        'The Marketplace matches Self customers with loans and other offers from outside financial companies.',
         'Leader of projects in the front end work-stream on the App and Website.',
         'Integrating with several third parties to bring offers to customers.',
+        'Brought RentTrack and LevelCredit, which Self acquired, into the Marketplace.',
       ]],
     ]],
     ['Capital One', 'Aug 2019 — Feb 2022', [
