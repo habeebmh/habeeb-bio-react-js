@@ -2,9 +2,11 @@
 
 The owner approved this on 2026-12-26. The reader is a hiring or engineering peer who checks title, employers and patents, then emails or opens LinkedIn. Dark only. Photographs must be professionally shot and appropriate for a corporate audience (see [Photographs](#photographs)). The owner's last word on tone: "Make sure it has a good human soul."
 
+On 2026-12-27 the owner approved the story page: "go with the story page, write up the design and plan, make sure this has human soul." The same day the owner asked for motion: "keep this one page and make sure there's motion etc like the skill says."
+
 ## Direction
 
-One idea: a front page with unequal weight. The current job is the lead story at two thirds width. Papers and patents run down the side column, so on desktop both start on the second screen. From 1024px the grid areas are `"lead side" / "earlier side" / "ventures ventures"`, so the Ventures section spans both columns. Everything else is a smaller story. The name, set large in Anton, carries the first screen. The owner's own sentences and the studio portrait carry the warmth.
+One idea: one person's story, then the work behind it. The page is one column of full-width sections, in the order [src/CONTEXT.md](../src/CONTEXT.md) lists them. Each fact is told in full once, and the story may point to a fact that a later section explains. From 1024px the story's heading and giant year take the left third and the timeline the right two thirds. Below that they stack. The name, set large in Anton, carries the first screen. The owner's own sentences and the studio portrait carry the warmth.
 
 No slogans, numbered eyebrows, card trios, badges, glow, decorative rules, "01 / 02" labels or uppercase mono labels.
 
@@ -23,13 +25,23 @@ The colour values live in [src/index.css](../src/index.css). `--ground` is repea
 | `--ground` | page background |
 | `--raised` | logo tiles, the skip link, the contact band |
 | `--text` | body and headings |
-| `--muted` | dates, captions, authors |
+| `--muted` | dates, authors, the story's years and the sentences waiting to be read |
 | `--accent` | links, focus ring, the buttons |
 | `--line` | hairlines between entries |
 
-Anton 400 is for the `h1` name and the `h2` section titles only. The name is `clamp(3rem, 7.2vw, 6.5rem)` at line-height 0.95. Public Sans 400, 500 and 600 is for everything else. Both load from Google Fonts with `display=swap` in `index.html`.
+Anton 400 is for the `h1` name, the `h2` section titles and the giant story year only. The name is `clamp(3rem, 7.2vw, 6.5rem)` at line-height 0.95. Public Sans 400, 500 and 600 is for everything else. Both load from Google Fonts with `display=swap` in `index.html`.
 
 Body text is 17px on desktop and 16px on phones, with line-height 1.6. Long text is left-aligned, at most 68ch. Use sentence case everywhere. The page wrap has a 1240px max width and `clamp(20px, 5vw, 56px)` side padding.
+
+| Timeline and products | Size |
+|---|---|
+| timeline sentences | `clamp(20px, 2.2vw, 28px)` |
+| the year on each row | Public Sans 600, `--muted`, tabular numbers |
+| giant year, from 1024px | `clamp(7.5rem, 12vw, 11rem)`, never more than half the left column's width (`50cqi`) |
+| giant year, below 1024px | `4.5rem`, in a strip that sticks to the top of the story |
+| product names | `clamp(28px, 4vw, 48px)`, Public Sans 600, the largest text below the opening after the giant year and the section titles |
+
+The timeline has no line, dot or icon.
 
 The page is dark for everyone, with no `prefers-color-scheme` switch.
 
@@ -37,17 +49,18 @@ Every text and background pair has a contrast of at least 4.5:1, including text 
 
 ## Motion score
 
-A section moves one way or not at all. There is one showpiece. Links and buttons have no entrance.
+The big moment is the story. A giant year stays on screen while the sentences scroll past it. Its digits roll like an odometer from 2017 to 2026, and the sentence at the middle of the screen is lit while the others wait in `--muted`. Scrolling stays native.
 
 | Where | Motion | Values |
 |---|---|---|
-| About (the showpiece) | the name is revealed left to right, once, on load | `clip-path: inset(0 100% 0 0)` to `inset(0)`, 900ms, `cubic-bezier(.22, 1, .36, 1)`, 150ms delay |
-| Papers & patents | each row's top hairline grows from the left | `scaleX(0)` to `scaleX(1)`, `transform-origin: left`, 500ms, 60ms stagger by row index |
-| Experience, Earlier roles, Ventures, Outside, Contact, Footer | none | |
-| Links | underline colour changes to `--accent` on hover | 150ms |
-| Buttons | `scale(.98)` on press | 100ms |
+| Opening, on load | portrait settles from `scale(1.05)`; the name uncovers left to right; role, sentence and button rise 16px and fade in | portrait 900ms; name 700ms after 100ms; the rest 600ms, starting at 200, 260 and 300ms |
+| Story, on scroll | digits roll, the current sentence lights up | digits 500ms, text colour 300ms |
+| Things I’ve made, once | the four products rise 16px and fade in, in order | 600ms, 80ms apart |
+| Papers & patents, once | the existing hairlines grow from the left | 500ms, 60ms apart |
+| `details` | the panel opens and closes in height | 250ms open, 180ms close; opens at once in browsers without `interpolate-size` |
+| Links, product names, buttons | colour and underline on hover, fill on hover, `scale(.98)` on press | 150ms, press 100ms |
 
-Entrances ease out. No overshoot or bounce. Nothing slides against neighbouring text. [src/CONTEXT.md](../src/CONTEXT.md) holds the reduced-motion rule and how the code switches motion on.
+Experience, Outside engineering, Contact and the footer stay still. All entrances use `cubic-bezier(.22, 1, .36, 1)`, and nothing bounces. [src/CONTEXT.md](../src/CONTEXT.md) holds the reduced-motion rule and how the code switches motion on.
 
 ## Photographs
 

@@ -7,27 +7,34 @@ One job: render the page. Order is set in `pages/Biography.jsx`.
 | Component in `components/` | Section id | Holds |
 |---|---|---|
 | `Navigation.jsx` | none (links to the ids below) | name as a text link to the top, and section links |
-| `About.jsx` | `about` | portrait, name as the display heading, role line, intro sentence, education line, `Get in touch` button, four profile links, four facet lines |
+| `About.jsx` | `about` | portrait, name as the display heading, role line, first-person sentence, `Get in touch` button |
+| `Story.jsx` | `story` | the first-person timeline, one line per year, and the giant year |
+| `StoryYear.jsx` | none | the giant year's rolling digits, hidden from screen readers |
+| `Ventures.jsx` | `ventures` | Hooshmand Enterprises with its four products, then Famous in Dallas; text and logos only |
 | `Experience.jsx` | `experience` | the current employer, text and logo only |
+| `EarlierRoles.jsx` | `earlier` | earlier employers, their full lines folded behind `details` |
 | `PapersPatents.jsx` | `research` (the wrapper is in `pages/Biography.jsx`) | patent and paper records |
-| `EarlierRoles.jsx` | `earlier` | earlier employers |
-| `Ventures.jsx` | `ventures` | side ventures, text and logos only |
 | `Outside.jsx` | `outside` | lead line and a list of the DJ and referee pursuits, no photographs |
 | `Footer.jsx` | none | copyright and back to top |
 | `Entry.jsx` | none | shared organisation and role layout |
 
-The DJ and referee facet lines in `About.jsx` repeat facts that `Outside.jsx` also shows, so change both together.
+Lines in `Story.jsx` repeat facts that later sections show, such as employers, patents and products, so change both together.
 
-The `contact` section is inline in `pages/Biography.jsx`. Each section's styles are in the `.module.css` beside it or in `pages/Biography.module.css`.
+The `contact` section, with the only profile links, is inline in `pages/Biography.jsx`. Each section's styles are in the `.module.css` beside it or in `pages/Biography.module.css`.
 
 ## Facts
 
 Facts live in the JSX. `content.contract.test.jsx` pins names, dates, roles, bullets and links, so change both together. Paper abstracts are not pinned: the test compares them with the `papers` array itself. `pages/Biography.test.jsx` also checks names and links.
 
-The job title, employer, city and profile links also appear in the head metadata of `../index.html`. `seo.test.js` pins the JSON-LD job title, employer name and profile links. No test checks the job title in the description tags or the JSON-LD `description`. A job title change touches `About.jsx`, `Experience.jsx`, `../index.html`, `seo.test.js` and the contract test.
+The job title, employer, city and profile links also appear in the head metadata of `../index.html`. `seo.test.js` pins the JSON-LD job title, employer name and profile links. No test checks the job title in the description tags or the JSON-LD `description`. A job title change touches `About.jsx`, `Story.jsx`, `Experience.jsx`, `../index.html`, `seo.test.js` and the contract test.
 
 ## Motion
 
-An inline script in `../index.html` adds `motion-ok` to `<html>` only when reduced motion is not requested. Without that class every element is in its end state, visible and still.
-`hooks/useInView.js` sets `data-seen="true"` once on an element that scrolls into view, which releases its entrance state.
-Only the papers list in `PapersPatents` uses the hook. The name reveal in `About` (on load) is CSS only.
+An inline script in `../index.html` adds `motion-ok` to `<html>` only when reduced motion is not requested. Without that class every element is in its end state: visible, fully lit, with no giant year and the story rows close together. A media query in `index.css` also turns off transitions and animations under reduced motion.
+
+| Hook in `hooks/` | What it does | Used by |
+|---|---|---|
+| `useInView.js` | sets `data-seen="true"` once on an element that scrolls into view, which releases its entrance state | the papers list in `PapersPatents`, the products list in `Ventures` |
+| `useActiveRow.js` | returns a list `ref` and the index of the row that last reached the middle of the screen, `null` before one has | `Story`, to light that row and pass its year to `StoryYear` |
+
+The opening's load motion in `About` and the `details` open and close are CSS only.
