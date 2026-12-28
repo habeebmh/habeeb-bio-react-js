@@ -1,3 +1,5 @@
+import useActiveRow from '../hooks/useActiveRow';
+import StoryYear from './StoryYear';
 import page from '../pages/Biography.module.css';
 import styles from './Story.module.css';
 
@@ -12,18 +14,25 @@ export const story = [
   { year: '2026', text: 'I played Breakaway Dallas and invested in Famous in Dallas.' },
 ];
 
-const Story = () => (
-  <section className={`${page.section} ${styles.story}`} id="story" aria-labelledby="story-heading">
-    <h2 className={page.heading} id="story-heading">I do a lot of different things.</h2>
-    <ol className={styles.rows} role="list">
-      {story.map(({ year, text }) => (
-        <li className={styles.row} key={year}>
-          <time className={styles.year} dateTime={year}>{year}</time>
-          <p className={styles.text}>{text}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
-);
+const Story = () => {
+  const [rows, active] = useActiveRow();
+
+  return (
+    <section className={`${page.section} ${styles.story}`} id="story" aria-labelledby="story-heading">
+      <div className={styles.aside}>
+        <h2 className={page.heading} id="story-heading">I do a lot of different things.</h2>
+        <StoryYear year={story[active ?? 0].year} />
+      </div>
+      <ol className={styles.rows} role="list" ref={rows}>
+        {story.map(({ year, text }, index) => (
+          <li className={styles.row} key={year} data-active={active === null ? undefined : index === active}>
+            <time className={styles.year} dateTime={year}>{year}</time>
+            <p className={styles.text}>{text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+};
 
 export default Story;
