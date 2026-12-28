@@ -25,7 +25,7 @@ describe('useActiveRow', () => {
 
   it('leaves every row fully lit until one is reached', () => {
     render(<Story />);
-    expect(observers[0].options).toEqual({ rootMargin: '-45% 0px -45% 0px' });
+    expect(observers[0].options).toEqual({ rootMargin: '-50% 0px -50% 0px' });
     expect(states()).toEqual(Array(8).fill(null));
     expect(digits()).toBe('2017');
   });
@@ -37,6 +37,18 @@ describe('useActiveRow', () => {
       act(() => observers[0].callback([{ isIntersecting: true, target: rows[index] }]));
       expect(states()).toEqual(rows.map((_, row) => String(row === index)));
       expect(digits()).toBe(year);
+    }
+  });
+
+  it('lights the row entering as another leaves, whatever the entry order', () => {
+    render(<Story />);
+    const rows = screen.getAllByRole('listitem');
+    const swap = [{ isIntersecting: false, target: rows[1] }, { isIntersecting: true, target: rows[0] }];
+    for (const entries of [swap, swap.toReversed()]) {
+      act(() => observers[0].callback([{ isIntersecting: true, target: rows[0] }]));
+      act(() => observers[0].callback([{ isIntersecting: true, target: rows[1] }]));
+      act(() => observers[0].callback(entries));
+      expect(states()).toEqual(rows.map((_, row) => String(row === 0)));
     }
   });
 

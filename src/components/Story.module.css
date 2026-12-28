@@ -21,7 +21,7 @@
   :global(html.motion-ok) .giant { margin-top: 32px; font-size: min(clamp(7.5rem, 12vw, 11rem), 50cqi); }
   :global(html.motion-ok) .row { min-height: 38svh; }
 }
-@media (max-width: 1023px) {
+@media (width < 1024px) {
   :global(html.motion-ok) .aside { display: contents; }
   :global(html.motion-ok) .giant { position: sticky; top: 0; z-index: 1; margin-inline: calc(50% - 50vw); padding: 8px calc(50vw - 50%); background: var(--ground); font-size: 4.5rem; }
   :global(html.motion-ok) .row { min-height: 28svh; }
