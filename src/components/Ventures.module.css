@@ -1,7 +1,8 @@
+.products { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; margin: 32px 0 0; padding: 0; list-style: none; }
+.name { margin: 0; font-size: clamp(28px, 4vw, 48px); font-weight: 600; line-height: 1.2; }
+.name a { display: inline-flex; align-items: center; min-height: 44px; }
+.line { max-width: 56ch; margin: 8px 0 0; }
 .collection { display: inline-flex; align-items: center; min-height: 44px; }
-@media (min-width: 1024px) {
-  .entries { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-  .entries > article { padding-block: 0; border-top: 0; }
-  .entries > article + article { padding-left: clamp(40px, 5vw, 88px); border-left: 1px solid var(--line); }
-  .entries > article:first-child { padding-right: clamp(40px, 5vw, 88px); }
+@media (min-width: 768px) {
+  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(40px, 5vw, 88px); }
 }

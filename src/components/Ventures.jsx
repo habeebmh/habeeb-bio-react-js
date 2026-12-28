@@ -1,29 +1,31 @@
-import Entry, { Role } from './Entry';
+import Entry from './Entry';
 import page from '../pages/Biography.module.css';
 import styles from './Ventures.module.css';
 
+const products = [
+  { name: 'Logic Mosaic', href: 'https://logicmosaic.app', line: 'A geometric block puzzle game with solo play, daily challenges, and multiplayer.' },
+  { name: 'RefReport', href: 'https://refreport.net', line: 'Digital reporting for sports officials. Used by the Major Arena Soccer League.' },
+  { name: 'DFOA', href: 'https://www.dfoa.com/', line: 'Football official draft software.' },
+  { name: 'RefClock Timer', href: 'https://apps.apple.com/us/app/refclock-timer/id6476637373', line: 'Timer app for soccer referees.' },
+];
+
 const Ventures = () => (
   <section className={page.section} id="ventures" aria-labelledby="ventures-heading">
-    <h2 className={page.heading} id="ventures-heading">Built on the side</h2>
-    <div className={styles.entries}>
-      <Entry name="Hooshmand Enterprises" dates="May 2022 — Present" logo={{ src: '/assets/HooshmandEnterprisesLogo.webp', alt: 'hooshmand enterprises logo', href: 'https://hooshmandenterprises.com' }}>
-        <Role title="Founder" dates="May 2022 to Present">
-          <p>Projects & Partnerships:</p>
-          <ul>
-            <li><a href="https://logicmosaic.app" target="_blank" rel="noopener noreferrer">Logic Mosaic</a> — A geometric block puzzle game with solo play, daily challenges, and multiplayer.</li>
-            <li><a href="https://refreport.net" target="_blank" rel="noopener noreferrer">RefReport</a> — Digital reporting for sports officials.</li>
-            <li><a href="https://www.dfoa.com/" target="_blank" rel="noopener noreferrer">DFOA</a> — Football official draft software.</li>
-            <li><a href="https://apps.apple.com/us/app/refclock-timer/id6476637373" target="_blank" rel="noopener noreferrer">RefClock Timer</a> — Timer app for soccer referees.</li>
-          </ul>
-        </Role>
-      </Entry>
-      <Entry name="Famous in Dallas" dates="June 2026 — Present" logo={{ src: '/assets/FamousInDallasLogo.webp', alt: 'Famous in Dallas logo', light: true }}>
-        <Role title="Investor" dates="June 2026 to Present">
-          <p>Investor in an independent fashion brand based in Dallas, Texas.</p>
-          <a className={styles.collection} href="https://famousindallas.com" target="_blank" rel="noopener noreferrer">View the collection</a>
-        </Role>
-      </Entry>
-    </div>
+    <h2 className={page.heading} id="ventures-heading">Things I’ve made</h2>
+    <Entry name="Hooshmand Enterprises" dates="Founder, May 2022 — Present" logo={{ src: '/assets/HooshmandEnterprisesLogo.webp', alt: 'hooshmand enterprises logo', href: 'https://hooshmandenterprises.com' }}>
+      <ul className={styles.products} role="list">
+        {products.map(({ name, href, line }) => (
+          <li key={name}>
+            <h4 className={styles.name}><a href={href} target="_blank" rel="noopener noreferrer">{name}</a></h4>
+            <p className={styles.line}>{line}</p>
+          </li>
+        ))}
+      </ul>
+    </Entry>
+    <Entry name="Famous in Dallas" dates="Investor, June 2026 — Present" logo={{ src: '/assets/FamousInDallasLogo.webp', alt: 'Famous in Dallas logo', light: true }}>
+      <p className={styles.line}>Investor in an independent fashion brand based in Dallas, Texas.</p>
+      <a className={styles.collection} href="https://famousindallas.com" target="_blank" rel="noopener noreferrer">View the collection</a>
+    </Entry>
   </section>
 );
 

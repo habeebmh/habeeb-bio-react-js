@@ -2,7 +2,6 @@ import { render, screen, within } from '@testing-library/react';
 import { describe, expect, test } from 'vitest';
 import Biography from './pages/Biography';
 import { papers } from './components/PapersPatents';
-import { story } from './components/Story';
 
 const MAIL = 'mailto:habeeb@hooshmandenterprises.com';
 const profiles = [
@@ -68,9 +67,16 @@ describe('Page order and story', () => {
     const rows = within(within(section).getByRole('list')).getAllByRole('listitem');
     expect(rows.map(row => row.querySelector('time').textContent))
       .toEqual(['2017', '2018', '2019', '2020', '2021', '2022', '2024', '2026']);
-    expect(rows[0]).toHaveTextContent('I joined InfoLab at Texas A&M and studied how people misbehave on social media.');
-    expect(rows[6]).toHaveTextContent('I released RefClock, a watch timer for soccer referees. A month later I became a Staff Software Engineer.');
-    rows.forEach((row, index) => expect(row).toHaveTextContent(story[index].text));
+    expect(rows.map(row => row.querySelector('p').textContent)).toEqual([
+      'I joined InfoLab at Texas A&M and studied how people misbehave on social media.',
+      'I co-wrote a paper on H-1B visa applications.',
+      'I graduated from Texas A&M and started at Capital One.',
+      'My name went on two US patents.',
+      'Then a third.',
+      'I joined Self in February and founded Hooshmand Enterprises in May.',
+      'I released RefClock, a watch timer for soccer referees. A month later I became a Staff Software Engineer.',
+      'I played Breakaway Dallas and invested in Famous in Dallas.',
+    ]);
   });
 
   test('shows the profile links once, in contact', () => {
@@ -147,17 +153,6 @@ describe('Experience, Earlier roles and Ventures', () => {
       'Advised by Dr. James Caverlee.',
       'Researched user misbehavior on social media.',
       'A&M',
-      'May 2022 — Present',
-      'Founder',
-      'May 2022 to Present',
-      'Projects & Partnerships:',
-      'Logic Mosaic — A geometric block puzzle game with solo play, daily challenges, and multiplayer.',
-      'RefReport — Digital reporting for sports officials.',
-      'DFOA — Football official draft software.',
-      'RefClock Timer — Timer app for soccer referees.',
-      'June 2026 — Present',
-      'Investor',
-      'June 2026 to Present',
       'Investor in an independent fashion brand based in Dallas, Texas.',
     ]) expectText(text);
     expectLink('Lit', 'https://lit.dev');
@@ -193,15 +188,26 @@ describe('Experience, Earlier roles and Ventures', () => {
     }
   });
 
-  test('heads the ventures "Built on the side"', () => {
+  test('gives each product its own heading, link and line', () => {
     render(<Biography />);
-    const heading = screen.getByRole('heading', { level: 2, name: 'Built on the side' });
     const section = document.getElementById('ventures');
-    expect(section).toContainElement(heading);
-    expect(section).toHaveAttribute('aria-labelledby', heading.id);
-    for (const name of ['Hooshmand Enterprises', 'Famous in Dallas']) {
-      expect(within(section).getByRole('heading', { level: 3, name })).toBeInTheDocument();
-    }
+    expect(within(section).getByRole('heading', { level: 2, name: 'Things I’ve made' })).toBeInTheDocument();
+    const items = within(within(section).getByRole('list')).getAllByRole('listitem');
+    const products = [
+      ['Logic Mosaic', 'https://logicmosaic.app', 'A geometric block puzzle game with solo play, daily challenges, and multiplayer.'],
+      ['RefReport', 'https://refreport.net', 'Digital reporting for sports officials. Used by the Major Arena Soccer League.'],
+      ['DFOA', 'https://www.dfoa.com/', 'Football official draft software.'],
+      ['RefClock Timer', 'https://apps.apple.com/us/app/refclock-timer/id6476637373', 'Timer app for soccer referees.'],
+    ];
+    expect(items).toHaveLength(products.length);
+    products.forEach(([name, href, line], index) => {
+      const link = within(within(items[index]).getByRole('heading', { level: 4, name })).getByRole('link', { name });
+      expect(link).toHaveAttribute('href', href);
+      expectExternal(link);
+      expectText(line, items[index]);
+    });
+    expectText('Founder, May 2022 — Present', section);
+    expectText('Investor, June 2026 — Present', section);
   });
 
   test('orders the h3s Hooshmand Enterprises, Famous in Dallas, Self, Capital One, Texas A&M', () => {
@@ -240,21 +246,6 @@ describe('Experience, Earlier roles and Ventures', () => {
         'Research Assistant for InfoLab.',
         'Advised by Dr. James Caverlee.',
         'Researched user misbehavior on social media.',
-      ]],
-    ]],
-    ['Hooshmand Enterprises', 'May 2022 — Present', [
-      ['Founder', 'May 2022 to Present', [
-        'Projects & Partnerships:',
-        'Logic Mosaic — A geometric block puzzle game with solo play, daily challenges, and multiplayer.',
-        'RefReport — Digital reporting for sports officials.',
-        'DFOA — Football official draft software.',
-        'RefClock Timer — Timer app for soccer referees.',
-      ]],
-    ]],
-    ['Famous in Dallas', 'June 2026 — Present', [
-      ['Investor', 'June 2026 to Present', [
-        'Investor in an independent fashion brand based in Dallas, Texas.',
-        'View the collection',
       ]],
     ]],
   ])('keeps the dates, roles and lines of %s under that employer', (name, dates, roles) => {
