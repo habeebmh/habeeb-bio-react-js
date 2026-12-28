@@ -215,6 +215,13 @@ describe('Experience, Earlier roles and Ventures', () => {
     expect(within(brand).getByRole('link', { name: 'View the collection' })).toBeInTheDocument();
   });
 
+  test('releases the products in order once their list is seen', () => {
+    render(<Biography />);
+    const list = within(document.getElementById('ventures')).getByRole('list');
+    expect(list).toHaveAttribute('data-seen', 'true');
+    expect(within(list).getAllByRole('listitem').map(item => item.style.getPropertyValue('--i'))).toEqual(['0', '1', '2', '3']);
+  });
+
   test('orders the h3s Hooshmand Enterprises, Famous in Dallas, Self, Capital One, Texas A&M', () => {
     render(<Biography />);
     const organisations = screen.getAllByRole('heading', { level: 3 }).filter(heading => !heading.closest('#research'));

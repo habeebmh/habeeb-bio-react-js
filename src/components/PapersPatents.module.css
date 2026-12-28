@@ -10,6 +10,10 @@
 .summary { width: fit-content; padding-block: 10px; color: var(--accent); font-size: 15px; cursor: pointer; }
 .abstract { max-width: 60ch; margin: 8px 0 0; font-size: 15px; }
 .scholar { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+@media (max-width: 767px) {
+  .title { margin: 0; }
+  .title a { display: inline-block; padding-block: 10px; }
+}
 @media (min-width: 768px) {
   .paper { display: grid; grid-template-columns: 5rem 14rem minmax(0, 1fr); column-gap: 24px; align-items: baseline; }
   .paper::before { grid-column: 1 / -1; }

@@ -6,6 +6,7 @@
   --muted: #9FB0BB;
   --accent: #38B6FF;
   --line: rgba(238, 243, 246, 0.12);
+  interpolate-size: allow-keywords;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -16,12 +17,16 @@ a:hover { text-decoration-color: var(--accent); }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 #main { overflow-x: clip; }
 .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 56px); }
-.button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 24px; border-radius: 4px; background: var(--accent); color: var(--ground); font-weight: 600; text-decoration: none; transition: transform 100ms ease-out; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 24px; border-radius: 4px; background: var(--accent); color: var(--ground); font-weight: 600; text-decoration: none; transition: transform 100ms ease-out, background-color 150ms ease-out; }
+.button:hover { background: var(--text); }
 .button:active { transform: scale(.98); }
+details::details-content { height: 0; overflow: clip; overflow-clip-margin: 8px; transition: height 180ms cubic-bezier(.22, 1, .36, 1), content-visibility 180ms allow-discrete; }
+details[open]::details-content { height: auto; transition-duration: 250ms; }
 .skipLink { position: fixed; top: -100px; left: 16px; padding: 12px 16px; background: var(--raised); z-index: 20; }
 .skipLink:focus { top: 12px; }
 @media (max-width: 700px) { body { font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+  details::details-content { transition: none !important; }
 }
