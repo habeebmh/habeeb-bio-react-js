@@ -66,16 +66,14 @@ describe('Page order and story', () => {
     expect(within(section).getByRole('heading', { level: 2, name: 'I do a lot of different things.' })).toBeInTheDocument();
     const rows = within(within(section).getByRole('list')).getAllByRole('listitem');
     expect(rows.map(row => row.querySelector('time').textContent))
-      .toEqual(['2017', '2018', '2019', '2020', '2021', '2022', '2024', '2026']);
+      .toEqual(['2019', '2020', '2021', '2022', '2024', '2026']);
     expect(rows.map(row => row.querySelector('p').textContent)).toEqual([
-      'I joined InfoLab at Texas A&M and studied how people misbehave on social media.',
-      'I co-wrote a paper on H-1B visa applications.',
-      'I graduated from Texas A&M and started at Capital One.',
-      'My name went on two US patents.',
-      'Then a third.',
-      'I joined Self in February and founded Hooshmand Enterprises in May.',
-      'I released RefClock, a watch timer for soccer referees. A month later I became a Staff Software Engineer.',
-      'I played Breakaway Dallas and invested in Famous in Dallas.',
+      'I started at Capital One, working on what happens after someone refinances a car loan.',
+      'I moved up to front end lead and got my first two US patents.',
+      'I got a third patent, for working out how items on a web page relate to each other.',
+      'I joined Self as a Senior Software Engineer and founded Hooshmand Enterprises.',
+      'I became a Staff Software Engineer and released RefClock, my timer app for soccer referees.',
+      'I lead the Customer Experience team at Self, and the Major Arena Soccer League uses RefReport, which I built.',
     ]);
   });
 
@@ -197,7 +195,7 @@ describe('Experience, Earlier roles and Ventures', () => {
     const products = [
       ['RefReport', 'https://refreport.net', 'Digital reporting for sports officials. Used by the Major Arena Soccer League.'],
       ['RefClock Timer', 'https://apps.apple.com/us/app/refclock-timer/id6476637373', 'Timer app for soccer referees.'],
-      ['DFOA', 'https://www.dfoa.com/', 'Football official draft software.'],
+      ['DFOA', 'https://www.dfoa.com/', 'Draft software for football officials.'],
       ['Logic Mosaic', 'https://logicmosaic.app', 'A geometric block puzzle game with solo play, daily challenges, and multiplayer.'],
     ];
     expect(items).toHaveLength(products.length);

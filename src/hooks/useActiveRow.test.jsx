@@ -26,14 +26,14 @@ describe('useActiveRow', () => {
   it('leaves every row fully lit until one is reached', () => {
     render(<Story />);
     expect(observers[0].options).toEqual({ rootMargin: '-50% 0px -50% 0px' });
-    expect(states()).toEqual(Array(8).fill(null));
-    expect(digits()).toBe('2017');
+    expect(states()).toEqual(Array(6).fill(null));
+    expect(digits()).toBe('2019');
   });
 
   it('lights the row being read and rolls the year to it, in both directions', () => {
     render(<Story />);
     const rows = screen.getAllByRole('listitem');
-    for (const [index, year] of [[6, '2024'], [2, '2019']]) {
+    for (const [index, year] of [[4, '2024'], [1, '2020']]) {
       act(() => observers[0].callback([{ isIntersecting: true, target: rows[index] }]));
       expect(states()).toEqual(rows.map((_, row) => String(row === index)));
       expect(digits()).toBe(year);
@@ -55,8 +55,8 @@ describe('useActiveRow', () => {
   it('keeps the last row when none is in the middle', () => {
     render(<Story />);
     const rows = screen.getAllByRole('listitem');
-    act(() => observers[0].callback([{ isIntersecting: true, target: rows[7] }]));
-    act(() => observers[0].callback([{ isIntersecting: false, target: rows[7] }]));
+    act(() => observers[0].callback([{ isIntersecting: true, target: rows[5] }]));
+    act(() => observers[0].callback([{ isIntersecting: false, target: rows[5] }]));
     expect(digits()).toBe('2026');
   });
 
@@ -90,7 +90,7 @@ describe('useActiveRow', () => {
     expect(observers).toHaveLength(2);
     expect(observers[0].disconnect).toHaveBeenCalledTimes(1);
     expect(observers[1].options).toEqual({ rootMargin: '-50% 0px -50% 0px' });
-    expect(observers[1].observe).toHaveBeenCalledTimes(8);
+    expect(observers[1].observe).toHaveBeenCalledTimes(6);
     unmount();
     expect(observers[1].disconnect).toHaveBeenCalledTimes(1);
     expect(query.removeEventListener).toHaveBeenCalledWith('change', change);
@@ -99,6 +99,6 @@ describe('useActiveRow', () => {
   it('shows a complete list without IntersectionObserver', () => {
     vi.stubGlobal('IntersectionObserver', undefined);
     render(<Story />);
-    expect(states()).toEqual(Array(8).fill(null));
+    expect(states()).toEqual(Array(6).fill(null));
   });
 });

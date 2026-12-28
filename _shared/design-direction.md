@@ -49,7 +49,7 @@ Every text and background pair has a contrast of at least 4.5:1, including text 
 
 ## Motion score
 
-The big moment is the story. A giant year stays on screen while the sentences scroll past it. Its digits roll like an odometer from 2017 to 2026, and the sentence at the middle of the screen is lit while the others wait in `--muted`. Below 1024px the lit sentence is the one a quarter of the way down, just under the year strip. Scrolling stays native.
+The big moment is the story. A giant year stays on screen while the sentences scroll past it. Its digits roll like an odometer from 2019 to 2026, and the sentence at the middle of the screen is lit while the others wait in `--muted`. Below 1024px the lit sentence is the one a quarter of the way down, just under the year strip. Scrolling stays native.
 
 | Where | Motion | Values |
 |---|---|---|
