@@ -3,6 +3,7 @@
 .pursuits { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
 .pursuit { padding-block: 24px 12px; border-top: 1px solid var(--line); }
 .pursuit p { margin: 0; max-width: 28em; font-size: clamp(20px, 2vw, 24px); line-height: 1.4; text-wrap: pretty; }
+.pursuit .more { margin-top: 8px; font-size: inherit; line-height: inherit; color: var(--muted); }
 .links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 8px; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (min-width: 768px) {

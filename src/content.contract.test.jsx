@@ -329,23 +329,23 @@ describe('Outside engineering', () => {
     expect(section.compareDocumentPosition(document.getElementById('contact'))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
-  test('keeps his lines and links', () => {
+  test('tells the music and the refereeing once, here', () => {
     render(<Biography />);
     const section = document.getElementById('outside');
-    for (const text of [
-      'A little bit of everything.',
+    expectText('A little bit of everything.', section);
+    for (const line of [
       'House DJ & producer.',
+      'I’ve played Breakaway in Dallas and Houston.',
       'Soccer referee in the NCAA, MASL & lower division pro leagues.',
-    ]) expectText(text, section);
-    for (const [name, href] of [
-      ['Behind the decks', 'https://nightmethodagency.com/habeeb'],
-      ['Discover my music', 'https://nightmethodagency.com/habeeb'],
-      ['RefClock Timer', 'https://apps.apple.com/us/app/refclock-timer/id6476637373'],
     ]) {
-      const link = within(section).getByRole('link', { name });
-      expect(link).toHaveAttribute('href', href);
-      expectExternal(link);
+      expect(screen.getAllByText(line)).toHaveLength(1);
+      expect(section).toContainElement(screen.getByText(line));
     }
+    const music = within(section).getByRole('link', { name: 'Discover my music' });
+    expect(music).toHaveAttribute('href', 'https://nightmethodagency.com/habeeb');
+    expectExternal(music);
+    expect(within(section).getByRole('link', { name: 'See the tools I made for referees' })).toHaveAttribute('href', '#ventures');
+    expect(within(section).getAllByRole('link')).toHaveLength(2);
   });
 
   test('lists the two pursuits as a list of two', () => {

@@ -11,15 +11,15 @@ const Outside = () => (
       <ul className={styles.pursuits} role="list">
         <li className={styles.pursuit}>
           <p>House DJ & producer.</p>
+          <p className={styles.more}>I’ve played Breakaway in Dallas and Houston.</p>
           <div className={styles.links}>
-            <a href="https://nightmethodagency.com/habeeb" {...external}>Behind the decks</a>
             <a href="https://nightmethodagency.com/habeeb" {...external}>Discover my music</a>
           </div>
         </li>
         <li className={styles.pursuit}>
           <p>Soccer referee in the NCAA, MASL & lower division pro leagues.</p>
           <div className={styles.links}>
-            <a href="https://apps.apple.com/us/app/refclock-timer/id6476637373" {...external}>RefClock Timer</a>
+            <a href="#ventures">See the tools I made for referees</a>
           </div>
         </li>
       </ul>
