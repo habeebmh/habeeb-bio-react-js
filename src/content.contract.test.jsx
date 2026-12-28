@@ -277,19 +277,19 @@ describe('Experience, Earlier roles and Ventures', () => {
 
 describe('Papers and patents', () => {
   const records = [
-    ['2021', 'Techniques to determine relationships of items in web-based content - US Patent 10,922,374', 'https://patents.google.com/patent/US10922374B1/en', 'H Hooshmand, G Dagley, J Hoover, S Wylie, M Price, Q Tang'],
-    ['2020', 'Offering automobile recommendations from generic features learned from natural language inputs - US Patent 10,867,338', 'https://patents.google.com/patent/US10867338B2/en', 'M Price, S Wylie, H Hooshmand, J Hoover, G Dagley, Q Tang'],
-    ['2020', 'Behavioral data analytics platform - US Patent App. 16/387,181', 'https://patents.google.com/patent/US20200334694A1/en', 'G Dagley, H Hooshmand, J Hoover, S Wylie, M Price, Q Tang'],
-    ['2020', 'System and method for maintaining user session continuity across multiple devices and/or multiple platforms - US Patent 10,673,958', 'https://patents.google.com/patent/US10673958B1/en', 'Stephen Wylie, Qiaochu Tang, Micah Price, Jason Hoover, Geoffrey Dagley, Habeeb Hooshmand'],
-    ['2018', 'An exploration of H-1B visa applications in the United States', 'https://arxiv.org/abs/1806.03368', 'Habeeb Hooshmand, Joseph Martinsen, Jonathan Arauco, Alishah Dholasaniya, Bhavik Bhatt'],
+    ['2021', 'US Patent 10,922,374', 'Techniques to determine relationships of items in web-based content', 'https://patents.google.com/patent/US10922374B1/en', 'H Hooshmand, G Dagley, J Hoover, S Wylie, M Price, Q Tang'],
+    ['2020', 'US Patent 10,867,338', 'Offering automobile recommendations from generic features learned from natural language inputs', 'https://patents.google.com/patent/US10867338B2/en', 'M Price, S Wylie, H Hooshmand, J Hoover, G Dagley, Q Tang'],
+    ['2020', 'US Patent App. 16/387,181', 'Behavioral data analytics platform', 'https://patents.google.com/patent/US20200334694A1/en', 'G Dagley, H Hooshmand, J Hoover, S Wylie, M Price, Q Tang'],
+    ['2020', 'US Patent 10,673,958', 'System and method for maintaining user session continuity across multiple devices and/or multiple platforms', 'https://patents.google.com/patent/US10673958B1/en', 'Stephen Wylie, Qiaochu Tang, Micah Price, Jason Hoover, Geoffrey Dagley, Habeeb Hooshmand'],
+    ['2018', 'Paper on arXiv', 'An exploration of H-1B visa applications in the United States', 'https://arxiv.org/abs/1806.03368', 'Habeeb Hooshmand, Joseph Martinsen, Jonathan Arauco, Alishah Dholasaniya, Bhavik Bhatt'],
   ];
 
   test('keeps all five records and the Scholar link', () => {
     render(<Biography />);
     expect(screen.getByRole('heading', { level: 2, name: 'Papers & patents' })).toBeInTheDocument();
     expect(papers).toHaveLength(records.length);
-    records.forEach(([year, title, url, authors], index) => {
-      expect(papers[index]).toMatchObject({ year, title, url });
+    records.forEach(([year, record, title, url, authors], index) => {
+      expect(papers[index]).toMatchObject({ year, record, title, url });
       expectLink(title, url);
       expectText(year);
       expectText(authors);
@@ -311,7 +311,8 @@ describe('Papers and patents', () => {
     const rows = within(within(document.getElementById('research')).getByRole('list')).getAllByRole('listitem');
     expect(rows).toHaveLength(records.length);
     rows.forEach((row, index) => {
-      expect(within(row).getByRole('link', { name: records[index][1] })).toBeInTheDocument();
+      expect(within(row).getByRole('link', { name: records[index][2] })).toBeInTheDocument();
+      expectText(records[index][1], row);
       expect([...row.querySelectorAll('strong')].some(name => name.textContent.includes('Hooshmand'))).toBe(true);
       expect(row.style.getPropertyValue('--i')).toBe(String(index));
     });

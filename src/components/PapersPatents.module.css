@@ -3,9 +3,15 @@
 .paper::before { content: ''; display: block; height: 1px; margin-bottom: 24px; background: var(--line); transform-origin: left; transition: transform 500ms cubic-bezier(.22, 1, .36, 1) calc(var(--i) * 60ms); }
 :global(html.motion-ok) .list:not([data-seen]) .paper::before { transform: scaleX(0); }
 .year { display: block; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+.record { display: block; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .title { max-width: 68ch; margin: 4px 0 8px; font-size: 18px; font-weight: 600; line-height: 1.4; overflow-wrap: break-word; }
 .authors { max-width: 68ch; margin: 0 0 4px; color: var(--muted); font-size: 15px; }
 .authors strong { color: var(--text); font-weight: 600; }
 .summary { width: fit-content; padding-block: 10px; color: var(--accent); font-size: 15px; cursor: pointer; }
 .abstract { max-width: 60ch; margin: 8px 0 0; font-size: 15px; }
 .scholar { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+@media (min-width: 768px) {
+  .paper { display: grid; grid-template-columns: 5rem 14rem minmax(0, 1fr); column-gap: 24px; align-items: baseline; }
+  .paper::before { grid-column: 1 / -1; }
+  .title { margin-top: 0; }
+}
