@@ -17,9 +17,9 @@ const Biography = () => (
       <div className="wrap"><About /></div>
       <div className="wrap">
         <Story />
-        <Ventures />
         <Experience />
         <EarlierRoles />
+        <Ventures />
         <section className={styles.section} id="research" aria-labelledby="research-heading">
           <h2 className={styles.heading} id="research-heading">Papers & patents</h2>
           <PapersPatents />

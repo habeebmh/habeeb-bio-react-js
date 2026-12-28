@@ -10,9 +10,9 @@ One job: render the page. Order is set in `pages/Biography.jsx`.
 | `About.jsx` | `about` | portrait, name as the display heading, role line, first-person sentence, `Get in touch` button |
 | `Story.jsx` | `story` | the first-person timeline, one line per year, and the giant year |
 | `StoryYear.jsx` | none | the giant year's rolling digits, hidden from screen readers |
-| `Ventures.jsx` | `ventures` | Hooshmand Enterprises with its four products, then Famous in Dallas; text and logos only |
 | `Experience.jsx` | `experience` | the current employer, text and logo only |
 | `EarlierRoles.jsx` | `earlier` | earlier employers, their full lines folded behind `details` |
+| `Ventures.jsx` | `ventures` | Hooshmand Enterprises with its four products, then Famous in Dallas; text and logos only |
 | `PapersPatents.jsx` | `research` (the wrapper is in `pages/Biography.jsx`) | patent and paper records |
 | `Outside.jsx` | `outside` | lead line and a list of the DJ and referee pursuits, no photographs |
 | `Footer.jsx` | none | copyright and back to top |

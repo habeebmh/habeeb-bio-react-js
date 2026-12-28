@@ -57,7 +57,7 @@ describe('Page order and story', () => {
   test('orders the sections as a story', () => {
     render(<Biography />);
     expect([...document.querySelectorAll('main section[id]')].map(section => section.id))
-      .toEqual(['about', 'story', 'ventures', 'experience', 'earlier', 'research', 'outside', 'contact']);
+      .toEqual(['about', 'story', 'experience', 'earlier', 'ventures', 'research', 'outside', 'contact']);
   });
 
   test('tells the story in order, one year per line', () => {
@@ -221,11 +221,11 @@ describe('Experience, Earlier roles and Ventures', () => {
     expect(within(list).getAllByRole('listitem').map(item => item.style.getPropertyValue('--i'))).toEqual(['0', '1', '2', '3']);
   });
 
-  test('orders the h3s Hooshmand Enterprises, Famous in Dallas, Self, Capital One, Texas A&M', () => {
+  test('orders the h3s Self, Capital One, Texas A&M, Hooshmand Enterprises, Famous in Dallas', () => {
     render(<Biography />);
     const organisations = screen.getAllByRole('heading', { level: 3 }).filter(heading => !heading.closest('#research'));
     expect(organisations.map(heading => heading.textContent)).toEqual([
-      'Hooshmand Enterprises', 'Famous in Dallas', 'Self', 'Capital One', 'Texas A&M University (InfoLab)',
+      'Self', 'Capital One', 'Texas A&M University (InfoLab)', 'Hooshmand Enterprises', 'Famous in Dallas',
     ]);
   });
 
