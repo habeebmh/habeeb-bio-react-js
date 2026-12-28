@@ -10,6 +10,7 @@ const Experience = () => (
         <Role title="Staff Software Engineer" dates="Mar 2024 to Present">
           <ul>
             <li>Staff Engineer leading the Customer Experience team.</li>
+            <li>Previously lead of the Marketplace team.</li>
             <li>Owner of the Self App and Web experiences.</li>
             <li>Company AI Champion.</li>
             <li>Responsible for cross-sell and up-sell initiatives and integrations with third-party vendors.</li>
