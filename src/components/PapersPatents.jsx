@@ -75,7 +75,7 @@ const PapersPatents = () => {
               </h3>
               <p className={styles.authors}>{paper.authors}</p>
               <details>
-                <summary className={styles.summary}>Read abstract</summary>
+                <summary className={styles.summary} aria-label={`Read abstract: ${paper.title}`}>Read abstract</summary>
                 <p className={styles.abstract}>{paper.description}</p>
               </details>
             </div>

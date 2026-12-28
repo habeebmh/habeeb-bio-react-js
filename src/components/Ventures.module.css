@@ -4,8 +4,13 @@
 .name a:hover, .name a:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
 .products li { transition: opacity 600ms cubic-bezier(.22, 1, .36, 1) calc(var(--i) * 80ms), transform 600ms cubic-bezier(.22, 1, .36, 1) calc(var(--i) * 80ms); }
 :global(html.motion-ok) .products:not([data-seen]) li { opacity: 0; transform: translateY(16px); }
+:global(html.motion-ok) .products:not([data-seen]) li:focus-within { opacity: 1; transform: none; }
 .line { max-width: 56ch; margin: 8px 0 0; }
+.brand { margin-top: 16px; }
 .collection { display: inline-flex; align-items: center; min-height: 44px; }
 @media (min-width: 768px) {
   .products { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(40px, 5vw, 88px); }
+}
+@media print {
+  :global(html.motion-ok) .products:not([data-seen]) li { opacity: 1; transform: none; }
 }

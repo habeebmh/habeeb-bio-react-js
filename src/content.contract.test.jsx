@@ -194,10 +194,10 @@ describe('Experience, Earlier roles and Ventures', () => {
     expect(within(section).getByRole('heading', { level: 2, name: 'Things I’ve made' })).toBeInTheDocument();
     const items = within(within(section).getByRole('list')).getAllByRole('listitem');
     const products = [
-      ['Logic Mosaic', 'https://logicmosaic.app', 'A geometric block puzzle game with solo play, daily challenges, and multiplayer.'],
       ['RefReport', 'https://refreport.net', 'Digital reporting for sports officials. Used by the Major Arena Soccer League.'],
-      ['DFOA', 'https://www.dfoa.com/', 'Football official draft software.'],
       ['RefClock Timer', 'https://apps.apple.com/us/app/refclock-timer/id6476637373', 'Timer app for soccer referees.'],
+      ['DFOA', 'https://www.dfoa.com/', 'Football official draft software.'],
+      ['Logic Mosaic', 'https://logicmosaic.app', 'A geometric block puzzle game with solo play, daily challenges, and multiplayer.'],
     ];
     expect(items).toHaveLength(products.length);
     products.forEach(([name, href, line], index) => {
@@ -306,6 +306,16 @@ describe('Papers and patents', () => {
     const [scholar] = linksTo('https://scholar.google.com/citations?user=iP66x48AAAAJ');
     expect(scholar).toHaveTextContent('View all papers & patents on Google Scholar');
     expectExternal(scholar);
+  });
+
+  test('names each abstract toggle after its paper', () => {
+    render(<Biography />);
+    const summaries = [...document.querySelectorAll('#research summary')];
+    expect(summaries).toHaveLength(5);
+    summaries.forEach((summary, index) => {
+      expect(summary).toHaveAccessibleName(`Read abstract: ${papers[index].title}`);
+      expect(summary.textContent).toBe('Read abstract');
+    });
   });
 
   test('keeps the list role on the papers list for Safari and VoiceOver', () => {
