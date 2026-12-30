@@ -47,7 +47,7 @@ const Dated = ({ children, dates, style }) => (
 const Bullet = ({ children }) => (
   <View style={styles.bullet}>
     <Text style={styles.dot}>•</Text>
-    <Text style={styles.body}>{children}</Text>
+    <Text style={styles.body} hyphenationPenalty={10000}>{children}</Text>
   </View>
 );
 

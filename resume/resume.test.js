@@ -92,6 +92,18 @@ test('never splits a word across lines', async () => {
   expect(collapse(extracted.text).split(' ')).toEqual(words);
 });
 
+test('adds no hyphen where a bullet wraps at a link', async () => {
+  const line = jobs.infoLab.roles[0].lines[0];
+  const original = line[0];
+  line[0] = 'for telecommunications performance internationalization organization organization performance infrastructure ';
+  try {
+    const extracted = await extractText(new Uint8Array(await renderResume()), { mergePages: true });
+    expect(collapse(extracted.text)).toContain('infrastructure InfoLab, advised by');
+  } finally {
+    line[0] = original;
+  }
+});
+
 test('keeps site-only facts off the resume', () => {
   expect(text).not.toMatch(/Famous in Dallas|referee in the NCAA|DJ|\(\d{3}\) \d{3}/);
 });
