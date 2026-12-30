@@ -53,7 +53,7 @@ The big moment is the story. A giant year stays on screen while the sentences sc
 
 | Where | Motion | Values |
 |---|---|---|
-| Opening, on load | portrait settles from `scale(1.05)`; the name uncovers left to right; role, sentence and button rise 16px and fade in | portrait 900ms; name 700ms after 100ms; the rest 600ms, starting at 200, 260 and 300ms |
+| Opening, on load | portrait settles from `scale(1.05)`; the name uncovers left to right; role, sentence, button and resume link rise 16px and fade in | portrait 900ms; name 700ms after 100ms; the rest 600ms, starting at 200, 260 and 300ms |
 | Story, on scroll | digits roll, the current sentence lights up | digits 500ms, text colour 300ms |
 | Things I’ve made, once | the four products rise 16px and fade in, in order | 600ms, 80ms apart |
 | Papers & patents, once | the existing hairlines grow from the left | 500ms, 60ms apart |

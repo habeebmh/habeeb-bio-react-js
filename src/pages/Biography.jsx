@@ -7,6 +7,7 @@ import Story from '../components/Story';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import PapersPatents from '../components/PapersPatents';
+import { person } from '../facts';
 import styles from './Biography.module.css';
 
 const Biography = () => (
@@ -29,10 +30,10 @@ const Biography = () => (
       <section className={styles.contact} id="contact" aria-labelledby="contact-heading">
         <div className="wrap">
           <h2 className={styles.heading} id="contact-heading">Let’s talk.</h2>
-          <a className="button" href="mailto:habeeb@hooshmandenterprises.com">Say hello</a>
+          <a className="button" href={`mailto:${person.email}`}>Say hello</a>
           <div className={styles.profiles}>
-            <a href="https://www.linkedin.com/in/habeebhooshmand/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://github.com/habeebmh" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href={person.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href={person.github} target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://www.instagram.com/iamhabeebh/" target="_blank" rel="noopener noreferrer">Instagram</a>
             <a href="https://scholar.google.com/citations?user=iP66x48AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Scholar</a>
           </div>

@@ -6,6 +6,12 @@
         "key": "Cache-Control",
         "value": "public, max-age=0"
       }]
+    }, {
+      "source": "/Habeeb-Hooshmand-Resume.pdf",
+      "headers": [{
+        "key": "Cache-Control",
+        "value": "no-cache"
+      }]
     }],
     "public": "build",
     "ignore": [

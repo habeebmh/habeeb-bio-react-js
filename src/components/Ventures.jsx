@@ -1,14 +1,8 @@
+import { company, products } from '../facts';
 import useInView from '../hooks/useInView';
 import Entry from './Entry';
 import page from '../pages/Biography.module.css';
 import styles from './Ventures.module.css';
-
-const products = [
-  { name: 'RefReport', href: 'https://refreport.net', line: 'Digital reporting for sports officials. Used by the Major Arena Soccer League.' },
-  { name: 'RefClock Timer', href: 'https://apps.apple.com/us/app/refclock-timer/id6476637373', line: 'Timer app for soccer referees.' },
-  { name: 'DFOA', href: 'https://www.dfoa.com/', line: 'Draft software for football officials.' },
-  { name: 'Logic Mosaic', href: 'https://logicmosaic.app', line: 'A geometric block puzzle game with solo play, daily challenges, and multiplayer.' },
-];
 
 const Ventures = () => {
   const list = useInView();
@@ -16,7 +10,7 @@ const Ventures = () => {
   return (
     <section className={page.section} id="ventures" aria-labelledby="ventures-heading">
       <h2 className={page.heading} id="ventures-heading">Things I’ve made</h2>
-      <Entry name="Hooshmand Enterprises" dates="Founder, May 2022 — Present" logo={{ src: '/assets/HooshmandEnterprisesLogo.webp', alt: 'hooshmand enterprises logo', href: 'https://hooshmandenterprises.com' }}>
+      <Entry name={company.name} dates={company.dates} logo={{ src: '/assets/HooshmandEnterprisesLogo.webp', alt: 'hooshmand enterprises logo', href: 'https://hooshmandenterprises.com' }}>
         <ul className={styles.products} ref={list} role="list">
           {products.map(({ name, href, line }, index) => (
             <li key={name} style={{ '--i': index }}>

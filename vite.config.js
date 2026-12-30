@@ -1,8 +1,9 @@
 import { configDefaults, defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
+import resumePdf from './resume/plugin.js';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), resumePdf()],
   build: { outDir: 'build' },
   server: { port: 3000 },
   test: {

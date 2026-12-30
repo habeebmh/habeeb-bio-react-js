@@ -7,7 +7,7 @@ One job: render the page. Order is set in `pages/Biography.jsx`.
 | Component in `components/` | Section id | Holds |
 |---|---|---|
 | `Navigation.jsx` | none (links to the ids below) | name as a text link to the top, and section links |
-| `About.jsx` | `about` | portrait, name as the display heading, role line, first-person sentence, `Get in touch` button |
+| `About.jsx` | `about` | portrait, name as the display heading, role line, first-person sentence, `Get in touch` button, `Download resume` link |
 | `Story.jsx` | `story` | the first-person timeline, one line per year, and the giant year |
 | `StoryYear.jsx` | none | the giant year's rolling digits, hidden from screen readers |
 | `Experience.jsx` | `experience` | the current employer, text and logo only |
@@ -17,6 +17,7 @@ One job: render the page. Order is set in `pages/Biography.jsx`.
 | `Outside.jsx` | `outside` | lead line and a list of the DJ and referee pursuits, no photographs |
 | `Footer.jsx` | none | copyright and back to top |
 | `Entry.jsx` | none | shared organisation and role layout |
+| `Line.jsx` | none | one bullet line from `facts.jsx`, with its links |
 
 Lines in `Story.jsx` repeat facts that later sections show, such as employers, patents and products, so change both together.
 
@@ -24,9 +25,9 @@ The `contact` section, with the only profile links, is inline in `pages/Biograph
 
 ## Facts
 
-Facts live in the JSX. `content.contract.test.jsx` pins names, dates, roles, bullets and links, so change both together. Paper abstracts are not pinned: the test compares them with the `papers` array itself. `pages/Biography.test.jsx` also checks names and links.
+Most facts live in `facts.jsx`. The page reads that file, and so does the PDF resume (`../resume/`). The story lines (`Story.jsx`), the Famous in Dallas entry (`Ventures.jsx`), the pursuits (`Outside.jsx`), the Instagram and Scholar links (`pages/Biography.jsx`), the organisation logo links (`Experience.jsx`, `EarlierRoles.jsx`, `Ventures.jsx`), the job title summaries (`EarlierRoles.jsx`), the name in the heading (`About.jsx`) and the Scholar link in `PapersPatents.jsx` are still in the JSX. `content.contract.test.jsx` pins names, dates, roles, bullets and links, so change both together. Paper abstracts are not pinned: the test compares them with the `papers` array itself. `pages/Biography.test.jsx` also checks names and links.
 
-The job title, employer, city and profile links also appear in the head metadata of `../index.html`. `seo.test.js` pins the JSON-LD job title, employer name and profile links. No test checks the job title in the description tags or the JSON-LD `description`. A job title change touches `About.jsx`, `Story.jsx`, `Experience.jsx`, `../index.html`, `seo.test.js` and the contract test.
+The job title, employer, city and profile links also appear in the head metadata of `../index.html`. `seo.test.js` pins the JSON-LD job title, employer name and profile links. No test checks the job title in the description tags or the JSON-LD `description`. A job title change touches `facts.jsx`, `Story.jsx`, `../index.html`, `seo.test.js` and the contract test.
 
 ## Motion
 

@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, test } from 'vitest';
 import Biography from './pages/Biography';
-import { papers } from './components/PapersPatents';
+import { papers } from './facts';
 
 const MAIL = 'mailto:habeeb@hooshmandenterprises.com';
 const profiles = [
@@ -113,6 +113,16 @@ describe('About', () => {
     expect(buttons[0]).toHaveAttribute('href', MAIL);
     expect(buttons[0]).toHaveClass('button');
   });
+
+  test('offers the resume as a download beside "Get in touch"', () => {
+    render(<Biography />);
+    const links = screen.getAllByRole('link', { name: 'Download resume' });
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAttribute('href', '/Habeeb-Hooshmand-Resume.pdf');
+    expect(links[0]).toHaveAttribute('download');
+    expect(links[0]).not.toHaveClass('button');
+    expect(screen.getByRole('link', { name: 'Get in touch' }).nextElementSibling).toBe(links[0]);
+  });
 });
 
 describe('Experience, Earlier roles and Ventures', () => {
@@ -127,35 +137,32 @@ describe('Experience, Earlier roles and Ventures', () => {
       'Feb 2022 — Present',
       'Staff Software Engineer',
       'Mar 2024 to Present',
-      'Lead of the Customer Experience team, the front end team that owns the Self app and website.',
-      'Building AI agents for security (2026).',
-      'Company AI Champion (2026), creating AI tools and facilitating AI adoption and use across the team and company.',
+      'Lead the Customer Experience team, the front end team that owns the Self app and website.',
+      'Build AI agents for security (2026).',
+      'Serve as company AI Champion (2026), creating AI tools and helping people across the company adopt them.',
       'Launch engineer on Self Cash (2025), a small cash advance in the Self app. More than 95,000 customers joined the waitlist before launch.',
-      'Previously lead of the Marketplace team.',
-      'Responsible for cross-sell and up-sell initiatives and integrations with third-party vendors.',
+      'Drive cross-sell and up-sell initiatives and integrations with third-party vendors.',
+      'Previously led the Marketplace team.',
       'Stack: React.js and React Native (front end); Python and Node.js (back end); Bitrise (builds); AWS; LaunchDarkly (experimentation); Contentful (CMS).',
       'Senior Software Engineer',
       'Feb 2022 to Mar 2024',
-      'Senior Front End Engineer on the Marketplace team.',
-      'The Marketplace matches Self customers with loans and other offers from outside financial companies.',
-      'Leader of projects in the front end work-stream on the App and Website.',
-      'Integrating with several third parties to bring offers to customers.',
-      'Worked on integrating RentTrack and LevelCredit, which Self acquired, while on the Marketplace team.',
+      'Worked on the Marketplace team, which matches Self customers with loans and other offers from outside financial companies.',
+      'Led front end projects on the app and website.',
+      'Integrated several third parties to bring offers to customers.',
+      'Helped integrate RentTrack and LevelCredit, which Self acquired.',
       'Aug 2019 — Feb 2022',
       'Software Engineer',
       'Jul 2020 to Feb 2022',
-      'Front end engineer working in Shared Tech.',
-      'Subject matter expert on Web Components (using Lit).',
-      'Building AI driven solution for compliance advisors to easily consume trending FTC/FDIC data.',
+      'Worked as a front end engineer in Shared Tech.',
+      'Served as subject matter expert on Web Components (using Lit).',
+      'Built an AI-driven tool that helps compliance advisors follow trending FTC and FDIC data.',
       'Associate Software Engineer',
       'Aug 2019 to Jul 2020',
-      'Working on post-origination flow for Auto Refinance.',
+      'Worked on the post-origination flow for Auto Refinance.',
       'Jan 2017 — Jun 2019',
       'Research Assistant',
       'Jan 2017 to May 2019',
-      'Research Assistant for InfoLab.',
-      'Advised by Dr. James Caverlee.',
-      'Researched user misbehavior on social media.',
+      'Researched user misbehavior on social media at InfoLab, advised by Dr. James Caverlee.',
       'A&M',
       'Investor in an independent fashion brand based in Dallas, Texas.',
     ]) expectText(text);
@@ -163,6 +170,7 @@ describe('Experience, Earlier roles and Ventures', () => {
     expectLink('Auto Refinance', 'https://autorefi.capitalone.com/');
     expectLink('InfoLab', 'https://infolab.tamu.edu/');
     expectLink('Dr. James Caverlee', 'https://people.engr.tamu.edu/caverlee/index.html');
+    for (const name of ['Lit', 'Auto Refinance', 'InfoLab', 'Dr. James Caverlee']) expectExternal(screen.getByRole('link', { name }));
     expectLink('Logic Mosaic', 'https://logicmosaic.app');
     expectLink('DFOA', 'https://www.dfoa.com/');
     const [refClock] = linksTo('https://apps.apple.com/us/app/refclock-timer/id6476637373', document.getElementById('ventures'));
@@ -238,35 +246,32 @@ describe('Experience, Earlier roles and Ventures', () => {
   test.each([
     ['Self', 'Feb 2022 — Present', [
       ['Staff Software Engineer', 'Mar 2024 to Present', [
-        'Lead of the Customer Experience team, the front end team that owns the Self app and website.',
-        'Building AI agents for security (2026).',
-        'Company AI Champion (2026), creating AI tools and facilitating AI adoption and use across the team and company.',
+        'Lead the Customer Experience team, the front end team that owns the Self app and website.',
+        'Build AI agents for security (2026).',
+        'Serve as company AI Champion (2026), creating AI tools and helping people across the company adopt them.',
         'Launch engineer on Self Cash (2025), a small cash advance in the Self app. More than 95,000 customers joined the waitlist before launch.',
-        'Previously lead of the Marketplace team.',
-        'Responsible for cross-sell and up-sell initiatives and integrations with third-party vendors.',
+        'Drive cross-sell and up-sell initiatives and integrations with third-party vendors.',
+        'Previously led the Marketplace team.',
         'Stack: React.js and React Native (front end); Python and Node.js (back end); Bitrise (builds); AWS; LaunchDarkly (experimentation); Contentful (CMS).',
       ]],
       ['Senior Software Engineer', 'Feb 2022 to Mar 2024', [
-        'Senior Front End Engineer on the Marketplace team.',
-        'The Marketplace matches Self customers with loans and other offers from outside financial companies.',
-        'Leader of projects in the front end work-stream on the App and Website.',
-        'Integrating with several third parties to bring offers to customers.',
-        'Worked on integrating RentTrack and LevelCredit, which Self acquired, while on the Marketplace team.',
+        'Worked on the Marketplace team, which matches Self customers with loans and other offers from outside financial companies.',
+        'Led front end projects on the app and website.',
+        'Integrated several third parties to bring offers to customers.',
+        'Helped integrate RentTrack and LevelCredit, which Self acquired.',
       ]],
     ]],
     ['Capital One', 'Aug 2019 — Feb 2022', [
       ['Software Engineer', 'Jul 2020 to Feb 2022', [
-        'Front end engineer working in Shared Tech.',
-        'Subject matter expert on Web Components (using Lit).',
-        'Building AI driven solution for compliance advisors to easily consume trending FTC/FDIC data.',
+        'Worked as a front end engineer in Shared Tech.',
+        'Served as subject matter expert on Web Components (using Lit).',
+        'Built an AI-driven tool that helps compliance advisors follow trending FTC and FDIC data.',
       ]],
-      ['Associate Software Engineer', 'Aug 2019 to Jul 2020', ['Working on post-origination flow for Auto Refinance.']],
+      ['Associate Software Engineer', 'Aug 2019 to Jul 2020', ['Worked on the post-origination flow for Auto Refinance.']],
     ]],
     ['Texas A&M University (InfoLab)', 'Jan 2017 — Jun 2019', [
       ['Research Assistant', 'Jan 2017 to May 2019', [
-        'Research Assistant for InfoLab.',
-        'Advised by Dr. James Caverlee.',
-        'Researched user misbehavior on social media.',
+        'Researched user misbehavior on social media at InfoLab, advised by Dr. James Caverlee.',
       ]],
     ]],
   ])('keeps the dates, roles and lines of %s under that employer', (name, dates, roles) => {
@@ -278,7 +283,8 @@ describe('Experience, Earlier roles and Ventures', () => {
       .toEqual(roles.map(([title]) => title));
     for (const [title, roleDates, lines] of roles) {
       const role = within(entry).getByRole('heading', { level: 4, name: title }).closest('section');
-      for (const line of [roleDates, ...lines]) expectText(line, role);
+      expectText(roleDates, role);
+      expect(within(role).getAllByRole('listitem').map(item => item.textContent)).toEqual(lines);
     }
   });
 
