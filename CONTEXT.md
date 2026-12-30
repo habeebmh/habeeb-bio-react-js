@@ -24,16 +24,16 @@ Open the local URL printed by Vite (port 3000 by default).
 1. Edit.
 2. Run `yarn lint`.
 3. Run `yarn test`. It runs the Vitest suite once, with Testing Library and jsdom. Use `yarn test:watch` while developing.
-4. Run `yarn build`.
-5. Run `yarn preview` and look at the page at 390 and 1440 pixels wide.
+4. Run `yarn build`. It also makes the PDF resume, and fails if the PDF is not one page.
+5. Run `yarn preview` and look at the page at 390 and 1440 pixels wide. The `Download resume` link works here, not in `yarn start`.
 
 ## Outputs
 
-- `build/`, the production site that Firebase Hosting serves
+- `build/`, the production site that Firebase Hosting serves, with `Habeeb-Hooshmand-Resume.pdf` at its root
 
 ## Check
 
-`yarn lint`, `yarn test` and `yarn build` pass, and a person has looked at the page at both widths.
+`yarn lint`, `yarn test` and `yarn build` pass, and a person has looked at the page at both widths and at the PDF before shipping.
 
 ## Deploy
 
