@@ -1,13 +1,3 @@
-export const person = {
-  name: 'Habeeb Hooshmand',
-  title: 'Staff Software Engineer',
-  city: 'Dallas, Texas',
-  email: 'habeeb@hooshmandenterprises.com',
-  site: 'https://habeeb.bio',
-  linkedin: 'https://www.linkedin.com/in/habeebhooshmand/',
-  github: 'https://github.com/habeebmh',
-};
-
 export const resumeFile = 'Habeeb-Hooshmand-Resume.pdf';
 
 export const jobs = {
@@ -80,6 +70,16 @@ export const jobs = {
       },
     ],
   },
+};
+
+export const person = {
+  name: 'Habeeb Hooshmand',
+  title: jobs.self.roles[0].title,
+  city: 'Dallas, Texas',
+  email: 'habeeb@hooshmandenterprises.com',
+  site: 'https://habeeb.bio',
+  linkedin: 'https://www.linkedin.com/in/habeebhooshmand/',
+  github: 'https://github.com/habeebmh',
 };
 
 export const stack = 'React.js and React Native (front end); Python and Node.js (back end); Bitrise (builds); AWS; LaunchDarkly (experimentation); Contentful (CMS).';

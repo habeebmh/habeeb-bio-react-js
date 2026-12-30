@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Document, Font, Link, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
 import { company, degree, jobs, papers, person, products, stack } from '../src/facts.jsx';
 
@@ -7,11 +8,10 @@ const styles = StyleSheet.create({
   page: { paddingVertical: 36, paddingHorizontal: 42, fontFamily: 'Helvetica', fontSize: 9.5, lineHeight: 1.22, color: '#000', backgroundColor: '#fff' },
   name: { fontFamily: 'Helvetica-Bold', fontSize: 21, lineHeight: 1.2 },
   title: { fontSize: 11, marginTop: 2 },
-  contacts: { flexDirection: 'row', gap: 14, marginTop: 4 },
+  contacts: { marginTop: 4 },
   link: { color: '#000', textDecoration: 'none' },
   inlineLink: { color: '#000', textDecoration: 'underline' },
   heading: { fontFamily: 'Helvetica-Bold', fontSize: 10.5, textTransform: 'uppercase', borderBottomWidth: 0.75, paddingBottom: 2, marginTop: 9, marginBottom: 4 },
-  row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },
   employer: { fontFamily: 'Helvetica-Bold', fontSize: 10.5 },
   role: { fontFamily: 'Helvetica-BoldOblique' },
   strong: { fontFamily: 'Helvetica-Bold' },
@@ -37,11 +37,11 @@ const Section = ({ title, children }) => (
   </View>
 );
 
-const Row = ({ children, dates, style }) => (
-  <View style={styles.row}>
+const Dated = ({ children, dates, style }) => (
+  <Text>
     <Text style={style}>{children}</Text>
-    <Text>{dates}</Text>
-  </View>
+    {` · ${dates}`}
+  </Text>
 );
 
 const Bullet = ({ children }) => (
@@ -55,22 +55,27 @@ const Line = ({ children }) => [children].flat().map(part => typeof part === 'st
   ? part
   : <Link key={part.href} src={part.href} style={styles.inlineLink}>{part.text}</Link>);
 
-const Resume = ({ jobs: employers = jobs }) => (
+const Resume = () => (
   <Document title={`${person.name} Resume`} author={person.name} language="en-US">
     <Page size="LETTER" style={styles.page}>
       <Text style={styles.name}>{person.name}</Text>
       <Text style={styles.title}>{`${person.title} · ${person.city}`}</Text>
-      <View style={styles.contacts}>
-        {contacts.map(({ text, href }) => <Link key={href} src={href} style={styles.link}>{text}</Link>)}
-      </View>
+      <Text style={styles.contacts}>
+        {contacts.map(({ text, href }, index) => (
+          <Fragment key={href}>
+            {index ? ' · ' : ''}
+            <Link src={href} style={styles.link}>{text}</Link>
+          </Fragment>
+        ))}
+      </Text>
 
       <Section title="Experience">
-        {Object.values(employers).map((job, index) => (
+        {Object.values(jobs).map((job, index) => (
           <View key={job.name} style={index ? styles.employerGroup : undefined}>
             <Text style={styles.employer}>{job.name}</Text>
             {job.roles.map((role, position) => (
               <View key={role.title} style={position ? styles.roleGroup : undefined}>
-                <Row dates={role.dates} style={styles.role}>{role.title}</Row>
+                <Dated dates={role.dates} style={styles.role}>{role.title}</Dated>
                 {role.lines.map((line, number) => <Bullet key={number}><Line>{line}</Line></Bullet>)}
               </View>
             ))}
@@ -79,7 +84,7 @@ const Resume = ({ jobs: employers = jobs }) => (
       </Section>
 
       <Section title="Projects">
-        <Row dates={company.dates.replace(' — ', ' to ')} style={styles.employer}>{company.name}</Row>
+        <Dated dates={company.dates.replace(' — ', ' to ')} style={styles.employer}>{company.name}</Dated>
         {products.map(product => (
           <Bullet key={product.name}>
             <Link src={product.href} style={[styles.inlineLink, styles.strong]}>{product.name}</Link>
@@ -90,9 +95,9 @@ const Resume = ({ jobs: employers = jobs }) => (
 
       <Section title="Patents">
         {papers.filter(paper => paper.record.startsWith('US Patent')).map((patent, index) => (
-          <Text key={patent.record} style={index ? styles.patent : undefined}>
+          <Text key={patent.record} style={index ? styles.patent : undefined} hyphenationPenalty={10000}>
             <Link src={patent.url} style={[styles.inlineLink, styles.strong]}>{patent.title}</Link>
-            {` · ${`${patent.record} · ${patent.year}`.replaceAll(' ', '\u00a0')}`}
+            {`, ${`${patent.record}, ${patent.year}`.replaceAll(' ', '\u00a0')}`}
           </Text>
         ))}
       </Section>
@@ -102,7 +107,7 @@ const Resume = ({ jobs: employers = jobs }) => (
       </Section>
 
       <Section title="Education">
-        <Row dates={degree.dates} style={styles.strong}>{degree.name}</Row>
+        <Dated dates={degree.dates} style={styles.strong}>{degree.name}</Dated>
         <Text>{degree.school}</Text>
       </Section>
     </Page>

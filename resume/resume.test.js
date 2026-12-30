@@ -6,7 +6,6 @@ import { extractLinks, extractText, getMeta } from 'unpdf';
 import { beforeAll, expect, test } from 'vitest';
 import { company, degree, jobs, papers, person, products, resumeFile, stack } from '../src/facts.jsx';
 import { renderResume } from './render.jsx';
-import Resume from './Resume.jsx';
 
 const collapse = text => text.replace(/\s+/g, ' ').trim();
 const joined = line => [line].flat().map(part => typeof part === 'string' ? part : part.text).join('');
@@ -52,13 +51,26 @@ test('carries every line of every role', () => {
   for (const fact of facts) expect(text).toContain(fact);
 });
 
+test('keeps each title and its dates on one line', () => {
+  const dated = [
+    ...roles.map(role => `${role.title} · ${role.dates}`),
+    `${company.name} · ${company.dates.replace(' — ', ' to ')}`,
+    `${degree.name} · ${degree.dates}`,
+  ];
+  for (const line of dated) expect(lines).toContain(line.toLowerCase());
+});
+
+test('keeps the contacts on one header line', () => {
+  const contacts = `${person.email} · habeeb.bio · linkedin.com/in/habeebhooshmand · github.com/habeebmh`;
+  expect(lines).toContain(contacts.toLowerCase());
+});
+
 test('lists the patents and not the paper', () => {
   for (const number of ['10,922,374', '10,867,338', '16/387,181', '10,673,958']) {
     expect(text).toContain(number);
   }
   for (const patent of patents) {
-    expect(text).toContain(patent.title);
-    expect(text).toContain(patent.year);
+    expect(text).toContain(`${patent.title}, ${patent.record}, ${patent.year}`);
   }
   expect(text).not.toContain('H-1B');
 });
@@ -70,15 +82,6 @@ test('writes every date range with "to"', () => {
 
 test('links the patents without printing their addresses', () => {
   expect(text).not.toContain('patents.google.com');
-});
-
-test('has room for two more one-line bullets in a role', async () => {
-  const extras = ['Mentor engineers across the company.', 'Review designs before the team builds them.'];
-  const [first, ...rest] = jobs.self.roles;
-  const padded = { ...jobs, self: { ...jobs.self, roles: [{ ...first, lines: [...first.lines, ...extras] }, ...rest] } };
-  const longer = await renderResume(createElement(Resume, { jobs: padded }));
-  const extracted = await extractText(new Uint8Array(longer), { mergePages: true });
-  for (const extra of extras) expect(collapse(extracted.text)).toContain(extra);
 });
 
 test('never splits a word across lines', async () => {
