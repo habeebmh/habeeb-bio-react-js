@@ -1,4 +1,4 @@
-import { jobs, person } from '../facts';
+import { jobs, person, resumeFile } from '../facts';
 import styles from './About.module.css';
 
 const About = () => (
@@ -18,7 +18,10 @@ const About = () => (
       <h1 id="intro-heading">Habeeb Hooshmand.</h1>
       <p className={styles.role}>{person.title} at {jobs.self.name} · {person.city}</p>
       <p className={styles.sentence}>I build software, bring people together through music, and stay close to the game. Different worlds. The same curiosity.</p>
-      <a className="button" href={`mailto:${person.email}`}>Get in touch</a>
+      <div className={styles.actions}>
+        <a className="button" href={`mailto:${person.email}`}>Get in touch</a>
+        <a className={styles.resume} href={`/${resumeFile}`} download>Download resume</a>
+      </div>
     </div>
   </section>
 );

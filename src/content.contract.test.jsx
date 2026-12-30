@@ -113,6 +113,16 @@ describe('About', () => {
     expect(buttons[0]).toHaveAttribute('href', MAIL);
     expect(buttons[0]).toHaveClass('button');
   });
+
+  test('offers the resume as a download beside "Get in touch"', () => {
+    render(<Biography />);
+    const links = screen.getAllByRole('link', { name: 'Download resume' });
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAttribute('href', '/Habeeb-Hooshmand-Resume.pdf');
+    expect(links[0]).toHaveAttribute('download');
+    expect(links[0]).not.toHaveClass('button');
+    expect(screen.getByRole('link', { name: 'Get in touch' }).nextElementSibling).toBe(links[0]);
+  });
 });
 
 describe('Experience, Earlier roles and Ventures', () => {
@@ -273,7 +283,8 @@ describe('Experience, Earlier roles and Ventures', () => {
       .toEqual(roles.map(([title]) => title));
     for (const [title, roleDates, lines] of roles) {
       const role = within(entry).getByRole('heading', { level: 4, name: title }).closest('section');
-      for (const line of [roleDates, ...lines]) expectText(line, role);
+      expectText(roleDates, role);
+      expect(within(role).getAllByRole('listitem').map(item => item.textContent)).toEqual(lines);
     }
   });
 
