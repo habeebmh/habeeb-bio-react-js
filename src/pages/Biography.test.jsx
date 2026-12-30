@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import Biography from './Biography';
 import App from '../App';
-import { papers } from '../components/PapersPatents';
+import { papers } from '../facts';
 
 test('keeps every career organization and publication available', () => {
   render(<Biography />);
@@ -67,8 +67,8 @@ test('keeps Self first and links the Famous in Dallas collection from its body',
 });
 
 test.each([
-  ['What I did at Capital One', 'Associate Software Engineer, then Software Engineer', 'Front end engineer working in Shared Tech.'],
-  ['What I did at InfoLab', 'Research Assistant', 'Researched user misbehavior on social media.'],
+  ['What I did at Capital One', 'Associate Software Engineer, then Software Engineer', 'Worked as a front end engineer in Shared Tech.'],
+  ['What I did at InfoLab', 'Research Assistant', 'Researched user misbehavior on social media at InfoLab, advised by Dr. James Caverlee.'],
 ])('"%s" is reached with Tab and opens', async (label, titles, line) => {
   const user = userEvent.setup();
   render(<Biography />);
@@ -76,7 +76,7 @@ test.each([
   const details = summary.closest('details');
   expect(summary.tagName).toBe('SUMMARY');
   expect(details).not.toHaveAttribute('open');
-  expect(details).toContainElement(screen.getByText(line));
+  expect([...details.querySelectorAll('li')].map(item => item.textContent)).toContain(line);
   expect(details.previousElementSibling).toHaveTextContent(titles);
   for (let presses = 0; presses < 200 && document.activeElement !== summary; presses++) await user.tab();
   expect(summary).toHaveFocus();
