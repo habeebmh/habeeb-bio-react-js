@@ -10,7 +10,7 @@ const styles = StyleSheet.create({
   contacts: { flexDirection: 'row', gap: 14, marginTop: 4 },
   link: { color: '#000', textDecoration: 'none' },
   inlineLink: { color: '#000', textDecoration: 'underline' },
-  heading: { fontFamily: 'Helvetica-Bold', fontSize: 10.5, textTransform: 'uppercase', borderBottomWidth: 0.75, paddingBottom: 2, marginTop: 10, marginBottom: 4 },
+  heading: { fontFamily: 'Helvetica-Bold', fontSize: 10.5, textTransform: 'uppercase', borderBottomWidth: 0.75, paddingBottom: 2, marginTop: 9, marginBottom: 4 },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },
   employer: { fontFamily: 'Helvetica-Bold', fontSize: 10.5 },
   role: { fontFamily: 'Helvetica-BoldOblique' },
@@ -55,7 +55,7 @@ const Line = ({ children }) => [children].flat().map(part => typeof part === 'st
   ? part
   : <Link key={part.href} src={part.href} style={styles.inlineLink}>{part.text}</Link>);
 
-const Resume = () => (
+const Resume = ({ jobs: employers = jobs }) => (
   <Document title={`${person.name} Resume`} author={person.name} language="en-US">
     <Page size="LETTER" style={styles.page}>
       <Text style={styles.name}>{person.name}</Text>
@@ -65,7 +65,7 @@ const Resume = () => (
       </View>
 
       <Section title="Experience">
-        {Object.values(jobs).map((job, index) => (
+        {Object.values(employers).map((job, index) => (
           <View key={job.name} style={index ? styles.employerGroup : undefined}>
             <Text style={styles.employer}>{job.name}</Text>
             {job.roles.map((role, position) => (
@@ -79,7 +79,7 @@ const Resume = () => (
       </Section>
 
       <Section title="Projects">
-        <Row dates={company.dates} style={styles.employer}>{company.name}</Row>
+        <Row dates={company.dates.replace(' — ', ' to ')} style={styles.employer}>{company.name}</Row>
         {products.map(product => (
           <Bullet key={product.name}>
             <Link src={product.href} style={[styles.inlineLink, styles.strong]}>{product.name}</Link>
@@ -90,13 +90,10 @@ const Resume = () => (
 
       <Section title="Patents">
         {papers.filter(paper => paper.record.startsWith('US Patent')).map((patent, index) => (
-          <View key={patent.record} style={index ? styles.patent : undefined}>
-            <Text style={styles.strong}>{patent.title}</Text>
-            <Text>
-              {`${patent.record} · ${patent.year} · `}
-              <Link src={patent.url} style={styles.link}>{shown(patent.url)}</Link>
-            </Text>
-          </View>
+          <Text key={patent.record} style={index ? styles.patent : undefined}>
+            <Link src={patent.url} style={[styles.inlineLink, styles.strong]}>{patent.title}</Link>
+            {` · ${`${patent.record} · ${patent.year}`.replaceAll(' ', '\u00a0')}`}
+          </Text>
         ))}
       </Section>
 

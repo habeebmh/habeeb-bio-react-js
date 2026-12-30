@@ -24,7 +24,7 @@ The `contact` section, with the only profile links, is inline in `pages/Biograph
 
 ## Facts
 
-Most facts live in `facts.jsx`. The page reads that file, and so does the PDF resume (`../resume/`). The story lines (`Story.jsx`), the Famous in Dallas entry (`Ventures.jsx`), the pursuits (`Outside.jsx`) and the Instagram and Scholar links (`pages/Biography.jsx`) are still in the JSX. `content.contract.test.jsx` pins names, dates, roles, bullets and links, so change both together. Paper abstracts are not pinned: the test compares them with the `papers` array itself. `pages/Biography.test.jsx` also checks names and links.
+Most facts live in `facts.jsx`. The page reads that file, and so does the PDF resume (`../resume/`). The story lines (`Story.jsx`), the Famous in Dallas entry (`Ventures.jsx`), the pursuits (`Outside.jsx`), the Instagram and Scholar links (`pages/Biography.jsx`), the organisation logo links (`Experience.jsx`, `EarlierRoles.jsx`, `Ventures.jsx`) and the Scholar link in `PapersPatents.jsx` are still in the JSX. `content.contract.test.jsx` pins names, dates, roles, bullets and links, so change both together. Paper abstracts are not pinned: the test compares them with the `papers` array itself. `pages/Biography.test.jsx` also checks names and links.
 
 The job title, employer, city and profile links also appear in the head metadata of `../index.html`. `seo.test.js` pins the JSON-LD job title, employer name and profile links. No test checks the job title in the description tags or the JSON-LD `description`. A job title change touches `facts.jsx`, `Story.jsx`, `../index.html`, `seo.test.js` and the contract test.
 

@@ -1,11 +1,12 @@
 // @vitest-environment node
 import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
-import { Document, Page } from '@react-pdf/renderer';
+import { Document, Page, Text } from '@react-pdf/renderer';
 import { extractLinks, extractText, getMeta } from 'unpdf';
 import { beforeAll, expect, test } from 'vitest';
 import { company, degree, jobs, papers, person, products, resumeFile, stack } from '../src/facts.jsx';
 import { renderResume } from './render.jsx';
+import Resume from './Resume.jsx';
 
 const collapse = text => text.replace(/\s+/g, ' ').trim();
 const joined = line => [line].flat().map(part => typeof part === 'string' ? part : part.text).join('');
@@ -42,7 +43,7 @@ test('carries every line of every role', () => {
     ...Object.values(jobs).map(job => job.name),
     stack,
     company.name,
-    company.dates,
+    company.dates.replace(' — ', ' to '),
     ...products.flatMap(product => [product.name, product.line]),
     degree.name,
     degree.school,
@@ -60,6 +61,32 @@ test('lists the patents and not the paper', () => {
     expect(text).toContain(patent.year);
   }
   expect(text).not.toContain('H-1B');
+});
+
+test('writes every date range with "to"', () => {
+  expect(text).toContain('Founder, May 2022 to Present');
+  expect(text).not.toContain('—');
+});
+
+test('links the patents without printing their addresses', () => {
+  expect(text).not.toContain('patents.google.com');
+});
+
+test('has room for two more one-line bullets in a role', async () => {
+  const extras = ['Mentor engineers across the company.', 'Review designs before the team builds them.'];
+  const [first, ...rest] = jobs.self.roles;
+  const padded = { ...jobs, self: { ...jobs.self, roles: [{ ...first, lines: [...first.lines, ...extras] }, ...rest] } };
+  const longer = await renderResume(createElement(Resume, { jobs: padded }));
+  const extracted = await extractText(new Uint8Array(longer), { mergePages: true });
+  for (const extra of extras) expect(collapse(extracted.text)).toContain(extra);
+});
+
+test('never splits a word across lines', async () => {
+  const words = ['internationalization', 'responsibilities', 'characterization', 'telecommunications', 'administration', 'interoperability'];
+  const column = createElement(Document, null, createElement(Page, { size: 'LETTER' },
+    createElement(Text, { style: { width: 130, fontSize: 10 } }, words.join(' '))));
+  const extracted = await extractText(new Uint8Array(await renderResume(column)), { mergePages: true });
+  expect(collapse(extracted.text).split(' ')).toEqual(words);
 });
 
 test('keeps site-only facts off the resume', () => {
