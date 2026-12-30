@@ -159,7 +159,7 @@ describe('Experience, Earlier roles and Ventures', () => {
       'Associate Software Engineer',
       'Aug 2019 to Jul 2020',
       'Worked on the post-origination flow for Auto Refinance.',
-      'Jan 2017 — Jun 2019',
+      'Jan 2017 — May 2019',
       'Research Assistant',
       'Jan 2017 to May 2019',
       'Researched user misbehavior on social media at InfoLab, advised by Dr. James Caverlee.',
@@ -269,7 +269,7 @@ describe('Experience, Earlier roles and Ventures', () => {
       ]],
       ['Associate Software Engineer', 'Aug 2019 to Jul 2020', ['Worked on the post-origination flow for Auto Refinance.']],
     ]],
-    ['Texas A&M University (InfoLab)', 'Jan 2017 — Jun 2019', [
+    ['Texas A&M University (InfoLab)', 'Jan 2017 — May 2019', [
       ['Research Assistant', 'Jan 2017 to May 2019', [
         'Researched user misbehavior on social media at InfoLab, advised by Dr. James Caverlee.',
       ]],

@@ -53,7 +53,7 @@ export const jobs = {
   },
   infoLab: {
     name: 'Texas A&M University (InfoLab)',
-    dates: 'Jan 2017 — Jun 2019',
+    dates: 'Jan 2017 — May 2019',
     roles: [
       {
         title: 'Research Assistant',
